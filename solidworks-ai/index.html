@@ -66,24 +66,25 @@ a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}butt
 <p class="small">官方參考：<a href="https://help.solidworks.com/2026/english/WhatsNew/c_wn2026_ai_functionality_sp4_fd04.htm">2026 SP4/FD04 AI 功能清單</a>。影片：<a href="https://www.youtube.com/watch?v=c2XmLzcHfYE&t=1217s">工程圖</a>、<a href="https://www.youtube.com/watch?v=c2XmLzcHfYE&t=1444s">模型分析</a>、<a href="https://www.youtube.com/watch?v=c2XmLzcHfYE&t=1938s">Spec to CAD</a>。</p>
 </section>
 
-<section id="interaction"><h2>如何跟 AI 互動才有效？</h2><p class="lead">最有效的方式不是要求「幫我做好」，而是分階段給設計意圖、限制與確認方式。</p>
-<div class="flow" aria-label="建議互動順序"><span>說明目標</span><span class="arrow">→</span><span>補齊規格</span><span class="arrow">→</span><span>確認方案</span><span class="arrow">→</span><span>執行修改</span><span class="arrow">→</span><span>檢查成果</span></div>
-<div class="grid two">
-<article class="card"><h3>不理想的提問</h3><p>「幫我做一個可以固定東西的板子，越漂亮越好。」</p><p class="small">問題：用途、尺寸、材料、固定方式都不清楚。AI 只好猜測。</p></article>
-<article class="card"><h3>較好的提問</h3><p>「建立一片練習用底板，80 × 40 × 5 mm，兩個直徑 5 mm 的通孔。使用可編輯的草圖與特徵，孔中心距離左右短邊各 15 mm，並位於寬度的中心。先說明做法，確認後再建立。」</p><p class="small">優點：可執行、可量測、可回頭修改。若技能不支援，請改成指導你手動操作。</p></article>
-</div>
-<div class="lab"><div class="lab-header"><h3>提示詞練習器</h3><p>修改你的需求，產生一段可以複製到 SOLIDWORKS AI 的提示詞。此工具只組合文字，不會連線或執行 CAD。</p></div><div class="lab-body">
+<section id="interaction"><h2>如何跟 AI 互動才有效？</h2><p class="lead">不用一次寫完所有規格。先讓 AI 理解目標，確認它的方案，再依實際結果修改與驗證。AI 回答不清楚時，先追問，不急著執行。</p>
+<div class="flow" aria-label="建議互動順序"><span>釐清需求</span><span class="arrow">→</span><span>確認方案並建模</span><span class="arrow">→</span><span>修改既有模型</span><span class="arrow">→</span><span>驗證成果</span></div>
+<div class="note"><strong>不知道怎麼開口？</strong> 在 SOLIDWORKS 開啟 Explore SOLIDWORKS AI，從內建 Prompt Library 選擇與任務相符的技能，再按 Try this prompt。你可以修改範例、補充目前模型與限制，不必背提示詞。<a href="https://help.solidworks.com/2026/english/SolidWorks/sldworks/t_accessing_virtual_companions.htm?id=1.0.0">官方入口說明</a>。</div>
+<div class="lab"><div class="lab-header"><h3>多輪互動練習器</h3><p>沿用下方的矩形底板案例，選擇目前的工作階段，試著編輯、複製提示詞，再了解如何追問。此工具不會連線或執行 CAD。</p></div><div class="lab-body">
 <form class="lab-fields" id="promptForm">
+<div class="field"><label for="phase">目前的工作階段</label><select id="phase" aria-describedby="phaseHelp"><option value="clarify">1. 釐清需求：交給 AURA 引導</option><option value="build">2. 確認方案並建模</option><option value="modify">3. 修改既有模型</option><option value="verify">4. 驗證成果</option></select><p class="small" id="phaseHelp">切換階段會載入該階段的範例並取代目前輸入；也可自行修改。</p></div>
 <div class="field"><label for="agent">我想請誰協助</label><select id="agent"><option value="aura">AURA · 教我操作</option><option value="leo">LEO · 設計與修改</option><option value="check">LEO · 檢查模型</option><option value="marie">MARIE · 科學研究（須確認存取）</option></select></div>
-<div class="field"><label for="goal">目標</label><input id="goal" value="建立我的第一個矩形底板"></div>
-<div class="field"><label for="context">目前狀態</label><textarea id="context">我是 CAD 新手，正在學習 SOLIDWORKS；目前尚未建立零件。</textarea></div>
-<div class="field"><label for="constraints">規格與限制</label><textarea id="constraints">單位 mm，80 × 40 × 5。兩個 Ø5 通孔，孔中心距左右短邊各 15 mm，位於寬度中心。</textarea></div>
-<div class="field"><label for="verify">完成後怎麼驗證</label><textarea id="verify">確認尺寸、孔位、草圖約束與特徵可編輯；修改前說明影響。</textarea></div>
-<button type="button" class="button secondary" id="reset">重設範例</button>
+<div class="field"><label for="goal">目標</label><input id="goal" value="釐清建立第一個矩形底板的需求"></div>
+<div class="field"><label for="context">目前狀態／模型</label><textarea id="context">我是 CAD 新手，還沒有建立零件。</textarea></div>
+<div class="field"><label for="constraints">已知規格與限制</label><textarea id="constraints">非承重練習底板，80 × 40 × 5 mm，兩個 Ø5 mm 通孔。孔位尚未決定。</textarea></div>
+<div class="field"><label for="verify">這一輪要確認的結果</label><textarea id="verify">列出缺少的規格與原因，先不建立模型。</textarea></div>
+<button type="button" class="button secondary" id="reset">重設本階段範例</button>
 </form>
-<div class="lab-output"><label for="promptText"><strong>產生的提示詞</strong></label><div class="prompt" id="promptText" role="status" aria-live="polite"></div><div class="row"><button class="button" id="copyMain" type="button">複製提示詞</button><span class="copy-status" id="copyStatus" aria-live="polite"></span></div></div>
-</div></div>
-<p class="small">實際互動時，先打開相關零件或組合件；涉及特定特徵或標註時先選取需要操作的項目。若 AI 不能看到你指定的物件，請它指出還需要哪些資訊。</p>
+<div class="lab-output"><label for="promptText"><strong>這一輪的提示詞</strong></label><div class="prompt" id="promptText" role="status" aria-live="polite"></div><div class="row"><button class="button" id="copyMain" type="button">複製提示詞</button><span class="copy-status" id="copyStatus" aria-live="polite"></span></div>
+<div class="note"><h4>收到回覆後，先看什麼？</h4><p id="responseGuide" aria-live="polite"></p></div>
+<div class="prompt-card"><div class="row"><strong>底板範例：下一輪怎麼問</strong><button class="copy" type="button">複製</button></div><p class="say" id="followup"></p><p class="small">這是教學用追問，不是 AI 的實際回覆。請依你的模型與回覆調整，不要直接假設前一步已完成。</p></div>
+</div></div></div>
+<div class="note"><strong>有 CAD 經驗的讀者：</strong>可以直接切換到修改或驗證。先開啟相關零件、組合件或工程圖，必要時選取特徵；指出哪些條件必須保持不變，以及修改後應如何檢查。若 AI 無法執行所需技能，改請它提供操作指引。</div>
+<p class="small"><strong>想看真實操作？</strong> 官方<a href="https://3dswym.3dexperience.3ds.com/wiki/solidworks-news-info/generate-step-by-step-assembly-instructions_p8MeGrS4ROqQeyY1eS0nmA">裝配指示生成案例</a>示範先檢視 AI 提出的步驟，再透過追問調整順序，最後預覽與輸出。更多範例：<a href="https://hub.ohmycad.com/en/kb/parcours-ia-solidworks">Ohmycad 免費學習路徑</a>（含任務、影片與驗收）、<a href="https://solidxperts.com/en/blog/explore-solidworks-ai/">Solidxperts 提示詞庫介紹</a>、<a href="https://www.ict.com.cn/SOLIDWORKS/6226.html">中文功能與提示詞介紹</a>。部分外部影片可能需要免費帳號；本站練習不需要。</p>
 </section>
 
 <section id="practice"><h2>第一次練習：簡單矩形底板</h2><p class="lead">這裡設計一個非承重的學習零件。目標不是拿到可量產的產品，而是看懂 CAD 模型如何長出來。</p>
@@ -132,14 +133,57 @@ a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}butt
 (function(){
  const $=id=>document.getElementById(id);
  const form=$('promptForm'), options={
- aura:'請用初學者能理解的方式逐步教我。每次給我一個操作、對應的指令名稱及預期結果；等我確認後再繼續。',
- leo:'先列出建模或修改計畫，指出需要確認的規格；確認後才執行可用技能。若不支援直接操作，請提供手動步驟。',
- check:'先只讀取與分析目前模型，不要修改。逐項說明能檢查的條件、證據與尚未確認的事項。',
- marie:'請區分已知資料、假設及仍需驗證的問題，提供研究與比較方法，不要把建議當成正式工程結論。'
+ aura:'請用我目前的經驗程度解釋，給出指令名稱、操作步驟及預期結果。等我確認後再繼續；不要假設已替我完成操作。',
+ leo:'先確認目前模型、選取範圍與必要規格，說明預計使用的特徵、影響及需保留的條件。等我確認再使用可用技能；不支援時提供手動步驟。',
+ check:'只讀取與分析目前模型，不要修改。逐項回報實際檢查結果、證據或量測值，以及無法確認的項目。不要以推測代替量測。',
+ marie:'請區分已知資料、假設及仍須驗證的問題。說明研究與比較方法，不把建議當成正式工程結論，也不要假設可以操作 CAD。'
+ };
+ const phases={
+  clarify:{
+   agent:'aura',goal:'釐清建立第一個矩形底板的需求',
+   context:'我是 CAD 新手，還沒有建立零件。',
+   constraints:'非承重練習底板，80 × 40 × 5 mm，兩個 Ø5 mm 通孔。孔位尚未決定。',
+   verify:'列出缺少的規格與原因，先不建立模型。',
+   guide:'AI 應指出通孔位置仍不明確。先確認尺寸、孔位基準與設計意圖，再決定如何定位；若它自行加上尺寸，請它列為假設。',
+   followup:'我補充孔位：兩孔的中心分別距離左右短邊 15 mm，並位於寬度中心。請說明如何用尺寸與幾何約束保留這個設計意圖。'
+  },
+  build:{
+   agent:'leo',goal:'依確認規格建立可編輯的矩形底板',
+   context:'規格已確認；在 SOLIDWORKS 開啟空白零件，尚未建模。',
+   constraints:'單位 mm；80 × 40 × 5；兩個 Ø5 通孔，孔中心分別距左右短邊 15 mm，位於寬度中心。草圖與特徵須可編輯。',
+   verify:'說明草圖、拉伸與孔特徵的建模順序，以及要如何量測尺寸、檢查草圖約束與重建。',
+   guide:'先確認方案是否保留孔位與短邊的關係，而不是碰巧畫在正確位置。看懂建立的特徵後再執行；若實際技能不支援，請 AI 指導手動操作。',
+   followup:'我確認這個方案。請先確認目前零件及可用技能，再依方案執行；若無法操作，逐步教我建立草圖、拉伸與通孔。完成後告訴我可以在哪裡檢查尺寸與模型樹。'
+  },
+  modify:{
+   agent:'leo',goal:'將底板長度從 80 mm 改為 100 mm',
+   context:'已建立並確認原本的 80 × 40 × 5 mm 底板及兩個通孔；目前開啟該零件。',
+   constraints:'只改長度；寬度 40、厚度 5、孔徑 Ø5 不變。兩孔仍分別距左右短邊 15 mm，位於寬度中心。',
+   verify:'列出受影響的尺寸及特徵，確認修改後仍可編輯、重建無錯誤，兩孔位置符合原本的邊距規則。',
+   guide:'先看 AI 是否能解釋特徵依賴、並區分要改與不能改的尺寸。若它只固定兩孔的舊座標，右孔的邊距就會改變。',
+   followup:'若改長後右孔仍停在原來位置，請先分析其定位尺寸或約束，提出維持距右短邊 15 mm 的修正方案；不要重建整個模型。'
+  },
+  verify:{
+   agent:'check',goal:'驗證長度改為 100 mm 後的底板',
+   context:'目前開啟修改後的模型，尚未逐項量測或確認重建結果。',
+   constraints:'預期 100 × 40 × 5 mm；兩個 Ø5 通孔、孔中心各距左右短邊 15 mm、位於寬度中心。只檢查，不修改模型。',
+   verify:'逐項列出預期值、實測值、是否符合、證據與尚未確認事項；檢查草圖約束、特徵可編輯性及重建錯誤。',
+   guide:'不能只接受「看起來沒問題」。從左短邊量起，兩孔中心應在 15 與 85 mm，且距任一長邊 20 mm；仍須核對實際 CAD。AI 無法確認的項目，由人操作量測或重建。',
+   followup:'如果你無法直接量測或確認重建，請明確列出未驗證項目，教我用 SOLIDWORKS 的量測、草圖與 FeatureManager 逐項檢查。'
+  }
  };
  function refresh(){
-  $('promptText').textContent=['目標：'+$('goal').value.trim(),'目前狀態：'+$('context').value.trim(),'規格與限制：'+$('constraints').value.trim(),'互動方式：'+options[$('agent').value],'驗證方式：'+$('verify').value.trim(),'如果資訊不足，先提出必要問題；不要自行猜測重要尺寸或限制。'].join('\n\n');
+  const phase=phases[$('phase').value];
+  const field=id=>$(id).value.trim()||'尚未提供，請先詢問。';
+  $('promptText').textContent=['目標：'+field('goal'),'目前狀態：'+field('context'),'規格與限制：'+field('constraints'),'互動方式：'+options[$('agent').value],'這一輪的確認事項：'+field('verify'),'如果資訊不足，先提出必要問題；不要自行猜測重要規格。若無法確認結果，請說明限制。'].join('\n\n');
+  $('responseGuide').textContent=phase.guide;
+  $('followup').textContent=phase.followup;
   $('copyStatus').textContent='';
+ }
+ function loadPhase(){
+  const phase=phases[$('phase').value];
+  ['agent','goal','context','constraints','verify'].forEach(id=>{$(id).value=phase[id]});
+  refresh();
  }
  async function copy(text, status){
   let ok=false;
@@ -147,8 +191,10 @@ a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}butt
   if(!ok){const el=document.createElement('textarea');el.value=text;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();try{ok=document.execCommand('copy')}catch{}el.remove()}
   status.textContent=ok?'已複製':'無法自動複製，請手動選取文字';
  }
+ form.addEventListener('submit',event=>event.preventDefault());
  form.addEventListener('input',refresh); form.addEventListener('change',refresh);
- $('reset').addEventListener('click',()=>{form.reset();refresh()});
+ $('phase').addEventListener('change',loadPhase);
+ $('reset').addEventListener('click',loadPhase);
  $('copyMain').addEventListener('click',()=>copy($('promptText').textContent,$('copyStatus')));
  document.querySelectorAll('.prompt-card').forEach(card=>{const button=card.querySelector('.copy');button.addEventListener('click',async()=>{await copy(card.querySelector('.say').textContent,button);setTimeout(()=>button.textContent='複製',1800)})});
  const checks=[...document.querySelectorAll('.checklist input')];
