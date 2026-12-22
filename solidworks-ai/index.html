@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLIDWORKS AI 入門與實戰指南</title>
+<style>
+:root{--ink:#223338;--muted:#53676b;--teal:#0b685e;--deep:#103c3c;--mist:#e9f3ef;--paper:#fbfaf6;--line:#d9e2dc;--warn:#8a5218;--white:#fff;--shadow:0 9px 28px rgba(22,52,43,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.72;font-size:16px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}button,input,select,textarea{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cf904b;outline-offset:3px}
+.wrap{width:min(1100px,calc(100% - 48px));margin:auto}.site-head{border-bottom:1px solid #d5e5dd;background:#f6faf7}.head-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;gap:20px}.brand{font-weight:850;letter-spacing:-.025em;color:var(--deep)}.brand span{color:#43877a;font-size:.83em;font-weight:600}.top-links{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+.hero{background:linear-gradient(126deg,#e1f0e9 0%,#eef6f0 62%,#f9faf4 100%);border-bottom:1px solid #d4e1da}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:38px;align-items:center;padding:58px 0 55px}.eyebrow{color:var(--teal);font-size:14px;font-weight:800;letter-spacing:.07em}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.12;letter-spacing:-.045em;margin:10px 0 16px}.hero p{font-size:18px;max-width:640px;margin:0;color:#42625f}.answer{border:1px solid #c2d8ce;background:#fff8;border-radius:18px;padding:23px;box-shadow:var(--shadow)}.answer .yes{font-size:25px;font-weight:850;color:var(--teal);display:block;line-height:1.3;margin-bottom:8px}.answer p{font-size:15px;color:var(--muted)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(251,250,246,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.nav .wrap{display:flex;gap:26px;overflow:auto;white-space:nowrap;padding:13px 0;font-size:14px;font-weight:700}.nav a{text-decoration:none;color:#41615c}.nav a:hover{color:var(--teal)}main{padding:30px 0 65px}section{scroll-margin-top:66px;margin:44px 0 58px}h2{font-size:30px;line-height:1.25;letter-spacing:-.03em;margin:0 0 12px;color:var(--deep)}h3{font-size:19px;line-height:1.4;margin:0 0 8px}h4{margin:0 0 7px;font-size:16px}p{margin:0 0 12px}.lead{color:var(--muted);max-width:820px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin:19px 0}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);min-width:0}.card p:last-child,.note p:last-child{margin-bottom:0}.num{font-size:13px;font-weight:800;color:var(--teal);display:inline-block;margin-bottom:8px}.tag{display:inline-block;border-radius:5px;background:#e5f3ec;color:#175c4f;font-size:12px;font-weight:800;padding:2px 8px;margin:4px 0 11px}.tag.check{background:#fbecd8;color:#85501f}.agent{border-top:4px solid #238175}.agent.leo{border-top-color:#375b8b}.agent.marie{border-top-color:#9c6c3e}.agent h3{font-size:22px}.agent .role{font-size:14px;color:var(--muted);margin-bottom:14px}.agent p{font-size:15px}.agent .try{border-top:1px solid var(--line);padding-top:12px;color:#395754}
+.note{border-left:4px solid var(--teal);background:#e8f3ed;border-radius:0 12px 12px 0;padding:15px 18px;margin:18px 0}.note.warn{background:#f8eddc;border-left-color:#b68043;color:#644822}.note strong{color:inherit}
+.step-list{margin:18px 0;display:grid;gap:12px}.step{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}.step b{display:grid;place-items:center;width:34px;height:34px;background:var(--mist);border-radius:10px;color:var(--teal)}.step p:last-child{margin:0}.small{font-size:14px;color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:18px 0}table{width:100%;border-collapse:collapse;text-align:left;min-width:680px}th{background:#eaf2ed;color:var(--deep);font-size:14px}td,th{padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line)}tr:last-child td{border:0}td:first-child{font-weight:750;width:21%}td:last-child{width:27%}
+.lab{border:1px solid #bed3c9;border-radius:18px;background:#fff;box-shadow:var(--shadow);overflow:hidden;margin:20px 0}.lab-header{padding:18px 22px;background:#154b48;color:white}.lab-header h3{margin:0;color:#fff}.lab-header p{font-size:14px;margin:3px 0 0;color:#d6e9e2}.lab-body{display:grid;grid-template-columns:1fr 1fr}.lab-fields{padding:22px;border-right:1px solid var(--line)}.field{margin-bottom:14px}.field label{display:block;font-weight:750;font-size:14px;margin-bottom:4px}.field select,.field input,.field textarea{width:100%;padding:10px 12px;border:1px solid #c4d4cb;border-radius:8px;color:var(--ink);background:#fcfdfb}.field textarea{resize:vertical;min-height:75px}.lab-output{background:#f3f8f4;padding:22px;display:flex;flex-direction:column}.prompt{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:#fff;border:1px solid var(--line);border-radius:9px;font-size:15px;min-height:210px;flex:1;margin:10px 0 15px}.button{border:none;border-radius:9px;background:var(--teal);color:white;font-weight:800;padding:10px 15px;font-size:14px}.button.secondary{background:#e7f0eb;color:#225b51;border:1px solid #ccded3}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.copy-status{font-size:13px;min-height:20px;color:var(--teal);font-weight:700}.prompt-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;margin:12px 0}.prompt-card .row{justify-content:space-between}.prompt-card .copy{border:1px solid #c7d9ce;background:#eef6f0;color:#245f53;border-radius:7px;font-size:13px;padding:5px 10px;font-weight:700}.prompt-card .say{white-space:pre-wrap;line-height:1.6;background:#edf5ef;padding:13px;border-radius:8px;margin:9px 0;color:#254a42;font-size:15px}
+.practice{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;margin:20px 0}.blueprint{background:#173e40;color:#deeee7;border-radius:14px;padding:22px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}.blueprint h3{color:#fff;margin:0}.blueprint .sub{font-size:13px;color:#b7d8d0;margin:3px 0 20px}.drawing{position:relative;margin:28px 22px 25px;aspect-ratio:2/1;border:2px solid #a6d8cc;border-radius:12px;background:linear-gradient(130deg,#7fb0a8,#b7d4c8);box-shadow:0 9px 0 #4f7f78;display:flex;align-items:center;justify-content:space-around}.drawing:before{content:"80 mm";position:absolute;top:-29px;left:0;right:0;text-align:center;border-bottom:1px solid #92bcb4;color:#d4eae5;font-size:12px;letter-spacing:.04em}.drawing:after{content:"40 mm";position:absolute;right:-44px;top:0;bottom:0;display:grid;place-items:center;writing-mode:vertical-rl;color:#d4eae5;border-left:1px solid #92bcb4;font-size:12px}.hole{height:18%;aspect-ratio:1;border-radius:50%;background:#173e40;border:2px solid #d6ede3;box-shadow:inset 0 2px 3px #152827}.blueprint .caption{font-size:13px;color:#c9e3dc}.practice .card{box-shadow:none}.checklist{padding:0;list-style:none;margin:12px 0}.checklist li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #e0e9e3}.checklist li:last-child{border:0}.checklist input{accent-color:var(--teal);height:18px;width:18px;margin-top:4px;flex-shrink:0}.progress{height:8px;border-radius:20px;background:#dce8e0;overflow:hidden;margin:10px 0}.progress div{width:0%;height:100%;background:#328578;transition:width .2s}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:15px;background:#eef4ef;border-radius:12px;margin:18px 0}.flow span:not(.arrow){flex:1 1 130px;text-align:center;background:#fff;border:1px solid #c9dad0;padding:10px;border-radius:9px;color:#23584e;font-weight:750}.arrow{color:#6a8b7b;font-weight:700}.sources{font-size:14px;line-height:1.8}.sources li{margin:5px 0}footer{background:#eaf1eb;border-top:1px solid var(--line);padding:18px 0;color:#52675d;font-size:13px}
+@media(max-width:760px){.wrap{width:min(100% - 30px,1100px)}.head-row{display:block}.top-links{margin-top:5px;gap:15px}.hero-grid,.grid,.grid.two,.lab-body,.practice{grid-template-columns:1fr}.hero-grid{padding:35px 0;gap:22px}.hero h1{font-size:37px}.hero p{font-size:16px}.lab-fields{border-right:0;border-bottom:1px solid var(--line)}.nav .wrap{gap:22px}section{margin:35px 0 45px}h2{font-size:26px}.blueprint{min-height:270px}.drawing{max-height:150px;max-width:300px;margin:30px auto;width:calc(100% - 55px)}.flow .arrow{display:none}}
+@media print{.nav,.top-links,.button,.copy,.lab-fields,.copy-status{display:none!important}.lab-body{display:block}.card,.lab,.step{box-shadow:none;break-inside:avoid}.hero-grid{padding:18px 0}section{margin:20px 0;break-inside:auto}body{font-size:12px}.wrap{width:100%}a{color:inherit}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap head-row"><div class="brand">SOLIDWORKS AI <span>入門與實戰指南</span></div><div class="top-links"><a href="../">全部指南</a><a href="https://www.youtube.com/watch?v=GtjG-36bjkY" target="_blank" rel="noopener">功能概覽影片</a><a href="https://www.youtube.com/watch?v=c2XmLzcHfYE" target="_blank" rel="noopener">完整示範影片</a></div></div></header>
+<div class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">公開學習指南 · 從入門到實戰</div><h1>用 AI 學會設計，<br>而不是只請 AI 畫圖。</h1><p>從自然語言提問、建立可修改的 3D 零件，到檢查模型、輸出工程圖。先理解操作與設計意圖，再讓 AI 分擔重複工作。</p></div><aside class="answer"><span class="yes">適合新手，但有前提。</span><p>無論是 CAD 新手、學生、跨領域創作者還是有經驗的設計者，都可以從「規格 → 參數 → 實作 → 驗證」的流程開始。不過 AI 不會替你掌握尺寸、配合、公差、材料和製造限制。</p><p class="small">新手讓 AI 當教練；熟練者讓 AI 協助加快重複工作，自己確認成果。</p></aside></div></div>
+<nav class="nav" aria-label="章節導覽"><div class="wrap"><a href="#audience">適合誰？</a><a href="#start">開始前</a><a href="#agents">AI 角色</a><a href="#skills">功能怎麼用</a><a href="#interaction">互動方式</a><a href="#practice">第一次練習</a><a href="#learn">學習路徑</a></div></nav>
+<main class="wrap">
+<section id="audience">
+<h2>適合哪些人？</h2><p class="lead">這份指南不需要 CAD 經驗，也不要求先安裝任何軟體。依自己的背景選擇起點。</p>
+<div class="grid">
+<article class="card"><h3>零基礎／學生</h3><p>先理解什麼是草圖、零件、特徵、組合件與工程圖。使用 AURA 逐步學習，完成第一個簡單模型。</p><a href="#practice">開始第一個練習</a></article>
+<article class="card"><h3>已有 CAD 經驗</h3><p>直接看 LEO 可協助的建模、工程圖、組合件整理與品質檢查，再用自己的實際模型驗證能力。</p><a href="#skills">查看 AI 功能</a></article>
+<article class="card"><h3>跨領域或想評估工具</h3><p>從影片、官方資料與提示詞練習器了解工作流程，不用先購買授權。若決定試用，再確認平台與方案。</p><a href="#interaction">試寫提示詞</a></article>
+</div>
+<div class="note"><strong>免費學習範圍：</strong>本站的文字、示意圖、提示詞練習器及驗收清單均可在瀏覽器使用，不需要 SOLIDWORKS 帳號。原始官方文件及公開教學影片可從來源連結查閱。實際執行 SOLIDWORKS Design 和 Virtual Companions 則需要相應軟體、帳號及授權；部分外部資源可能有自己的登入條件。</div>
+</section>
+<section id="start">
+<h2>先確認你能不能使用這些功能</h2><p class="lead">影片中的 SOLIDWORKS Design 與瀏覽器版 CAD 並不等於同一套介面或同一種 AI 功能。未確認前，不建議直接購買授權。</p>
+<div class="grid">
+<article class="card"><span class="num">使用環境</span><h3>準備可用的 CAD</h3><p>桌面版 SOLIDWORKS Design 不原生支援 macOS。如果目前使用 Mac，宜先確認可用的 Windows 環境，或試用 SOLIDWORKS 的瀏覽器版產品；兩者 AI 功能不能假定完全相同。</p><a class="small" href="https://www.solidworks.com/support/system-requirements">官方系統需求 ↗</a></article>
+<article class="card"><span class="num">使用資格</span><h3>確認 AI 存取資格</h3><p>AURA、LEO 入口與 3DEXPERIENCE／Cloud Services 有關。官方商用授權說明包含這兩種助手的存取權，AI 使用量以 Token 計量。個人、教育、試用或其他方案仍須確認。</p><a class="small" href="https://www.solidworks.com/product/solidworks-design/ai-overview">官方 AI 說明 ↗</a></article>
+<article class="card"><span class="num">版本與技能</span><h3>查看目前可用技能</h3><p>登入並開啟 SOLIDWORKS Design，在工作窗格找到 Virtual Companions，點選 Explore SOLIDWORKS AI 查看技能清單，優先嘗試官方內建提示範例。</p><a class="small" href="https://help.solidworks.com/2026/english/SolidWorks/sldworks/t_accessing_virtual_companions.htm?id=1.0.0">官方操作說明 ↗</a></article>
+</div>
+<div class="note"><strong>如果找不到 AI 按鈕：</strong>先檢查產品名稱、2026 的 SP／FD 更新版本、登入狀態與 Cloud Services 存取權。不要先假定是自己操作錯誤。</div>
+</section>
+
+<section id="agents"><h2>認識三個 AI 角色</h2><p class="lead">先用對角色，比寫很長的提示詞更重要。</p>
+<div class="grid">
+<article class="card agent"><h3>AURA</h3><div class="role">知識助手｜最適合新手</div><span class="tag">正式文件有說明</span><p>查文件、理解術語、詢問操作方法、排查錯誤，減少自己找教學的時間。</p><p class="try"><strong>試問：</strong>「我是初學者，請逐步教我什麼是完全定義的草圖，並解釋如何在畫面中判斷。」</p></article>
+<article class="card agent leo"><h3>LEO</h3><div class="role">設計與工程助手｜動手做</div><span class="tag">正式文件有說明</span><p>生成與修改參數化幾何、操作模型、分析組合件、產生工程圖。具體能力依版本技能清單為準。</p><p class="try"><strong>試問：</strong>「以目前零件為基礎，找出圓角特徵，先說明修改影響，不要立即套用。」</p></article>
+<article class="card agent marie"><h3>MARIE</h3><div class="role">科學與研究助手｜進階探索</div><span class="tag check">入口與資格須另行確認</span><p>官方角色介紹涉及科學推理、材料、研究與假設探索。影片也展示與其他助手協作。</p><p class="try"><strong>試問：</strong>「比較常見 3D 列印材料的差異，說明選材時仍需要驗證哪些條件。」</p></article>
+</div>
+<div class="note warn">SOLIDWORKS Design 2026 的官方存取說明明確列出 AURA 和 LEO。MARIE 雖在官方角色介紹及影片中出現，使用者須確認實際產品能否直接使用它。</div>
+</section>
+
+<section id="skills"><h2>AI 功能怎麼用？</h2><p class="lead">它不是只有聊天。部分工具嵌入在 CAD 功能中，也有透過對話執行的技能。</p>
+<div class="tablewrap"><table><thead><tr><th>功能</th><th>實際用途與使用方式</th><th>你要檢查什麼</th></tr></thead><tbody>
+<tr><td>Command Predictor<br><span class="small">指令預測</span></td><td>開啟 CommandManager 的 Command Predictor 分頁，查看系統根據近期操作推薦的工具，點選適合的下一步。</td><td>不要為了使用推薦而忽略設計需求。</td></tr>
+<tr><td>Engineering Guidance<br><span class="small">工程與操作指引</span></td><td>在 Virtual Companions 問如何建立草圖、特徵及組合件；請它用初學者能理解的步驟說明。</td><td>確認指令名稱符合你的版本。</td></tr>
+<tr><td>Part Design ／ Hole Creation</td><td>以目前開啟的零件為上下文，請 LEO 建立或修改支援的特徵；例如圓角、倒角、孔。詳細支援以 Explore AI 為準。</td><td>尺寸、參數是否正確，以及重建是否成功。</td></tr>
+<tr><td>Drawing Generation</td><td>開啟零件或組合件，指定單位、圖紙、視圖、比例等要求；請 AI 生成工程圖。</td><td>視圖、尺寸、標註、圖紙格式；不可直接當成已可製造。</td></tr>
+<tr><td>Quality Check／問題分析</td><td>提供明確檢查條件，或請 AI 說明模型錯誤的可能原因及修正方式。</td><td>哪些條件真的已檢查；AI 建議不能取代實際重建或量測。</td></tr>
+<tr><td>Assembly Structure Generation</td><td>描述產品的子組件及零件，讓 LEO 協助建立或整理組合件層次，再修改名稱、結構與組合關係。</td><td>生成的層次是否合理；有結構不代表每個零件已完成設計。</td></tr>
+<tr><td>Spec to CAD／舊圖轉參數模型</td><td>影片展示以規格、圖面或匯入資料生成／重建可編輯模型。請先確認目前技能清單是否提供所需工作流程。</td><td>不能假定影片展示功能全部可用，也不能假定轉換精度已滿足要求。</td></tr>
+</tbody></table></div>
+<p class="small">官方參考：<a href="https://help.solidworks.com/2026/english/WhatsNew/c_wn2026_ai_functionality_sp4_fd04.htm">2026 SP4/FD04 AI 功能清單</a>。影片：<a href="https://www.youtube.com/watch?v=c2XmLzcHfYE&t=1217s">工程圖</a>、<a href="https://www.youtube.com/watch?v=c2XmLzcHfYE&t=1444s">模型分析</a>、<a href="https://www.youtube.com/watch?v=c2XmLzcHfYE&t=1938s">Spec to CAD</a>。</p>
+</section>
+
+<section id="interaction"><h2>如何跟 AI 互動才有效？</h2><p class="lead">最有效的方式不是要求「幫我做好」，而是分階段給設計意圖、限制與確認方式。</p>
+<div class="flow" aria-label="建議互動順序"><span>說明目標</span><span class="arrow">→</span><span>補齊規格</span><span class="arrow">→</span><span>確認方案</span><span class="arrow">→</span><span>執行修改</span><span class="arrow">→</span><span>檢查成果</span></div>
+<div class="grid two">
+<article class="card"><h3>不理想的提問</h3><p>「幫我做一個可以固定東西的板子，越漂亮越好。」</p><p class="small">問題：用途、尺寸、材料、固定方式都不清楚。AI 只好猜測。</p></article>
+<article class="card"><h3>較好的提問</h3><p>「建立一片練習用底板，80 × 40 × 5 mm，兩個直徑 5 mm 的通孔。使用可編輯的草圖與特徵，孔中心距離左右短邊各 15 mm，並位於寬度的中心。先說明做法，確認後再建立。」</p><p class="small">優點：可執行、可量測、可回頭修改。若技能不支援，請改成指導你手動操作。</p></article>
+</div>
+<div class="lab"><div class="lab-header"><h3>提示詞練習器</h3><p>修改你的需求，產生一段可以複製到 SOLIDWORKS AI 的提示詞。此工具只組合文字，不會連線或執行 CAD。</p></div><div class="lab-body">
+<form class="lab-fields" id="promptForm">
+<div class="field"><label for="agent">我想請誰協助</label><select id="agent"><option value="aura">AURA · 教我操作</option><option value="leo">LEO · 設計與修改</option><option value="check">LEO · 檢查模型</option><option value="marie">MARIE · 科學研究（須確認存取）</option></select></div>
+<div class="field"><label for="goal">目標</label><input id="goal" value="建立我的第一個矩形底板"></div>
+<div class="field"><label for="context">目前狀態</label><textarea id="context">我是 CAD 新手，正在學習 SOLIDWORKS；目前尚未建立零件。</textarea></div>
+<div class="field"><label for="constraints">規格與限制</label><textarea id="constraints">單位 mm，80 × 40 × 5。兩個 Ø5 通孔，孔中心距左右短邊各 15 mm，位於寬度中心。</textarea></div>
+<div class="field"><label for="verify">完成後怎麼驗證</label><textarea id="verify">確認尺寸、孔位、草圖約束與特徵可編輯；修改前說明影響。</textarea></div>
+<button type="button" class="button secondary" id="reset">重設範例</button>
+</form>
+<div class="lab-output"><label for="promptText"><strong>產生的提示詞</strong></label><div class="prompt" id="promptText" role="status" aria-live="polite"></div><div class="row"><button class="button" id="copyMain" type="button">複製提示詞</button><span class="copy-status" id="copyStatus" aria-live="polite"></span></div></div>
+</div></div>
+<p class="small">實際互動時，先打開相關零件或組合件；涉及特定特徵或標註時先選取需要操作的項目。若 AI 不能看到你指定的物件，請它指出還需要哪些資訊。</p>
+</section>
+
+<section id="practice"><h2>第一次練習：簡單矩形底板</h2><p class="lead">這裡設計一個非承重的學習零件。目標不是拿到可量產的產品，而是看懂 CAD 模型如何長出來。</p>
+<div class="practice">
+<div class="blueprint"><div><h3>練習零件｜俯視示意</h3><p class="sub">矩形底板 × 2 個通孔（非比例工程圖）</p></div><div class="drawing" aria-label="一片八十乘四十毫米的矩形底板，兩個對稱的五毫米通孔"><div class="hole"></div><div class="hole"></div></div><p class="caption">厚度 5 mm · 通孔 Ø5 · 兩孔置中，分別離左右短邊 15 mm。實際孔位以輸入規格與 CAD 量測為準。</p></div>
+<article class="card"><h3>你的成果驗收</h3><p class="small">操作完後逐項核對；此勾選表僅供本頁練習紀錄，不會驗證 CAD。</p><div class="progress" aria-hidden="true"><div id="progressBar"></div></div><p class="small" id="progressText" aria-live="polite">0 / 5 完成</p><ul class="checklist">
+<li><input id="c1" type="checkbox"><label for="c1">模型長、寬、厚與 80 × 40 × 5 mm 一致。</label></li>
+<li><input id="c2" type="checkbox"><label for="c2">孔徑與孔位置符合規格，孔確實貫穿。</label></li>
+<li><input id="c3" type="checkbox"><label for="c3">草圖及特徵可編輯，修改尺寸後模型能重建。</label></li>
+<li><input id="c4" type="checkbox"><label for="c4">能解釋模型樹中的草圖、拉伸與切除／孔特徵。</label></li>
+<li><input id="c5" type="checkbox"><label for="c5">能產生包含必要視圖與標註的練習工程圖。</label></li>
+</ul></article>
+</div>
+<div class="step-list">
+<div class="step"><b>1</b><div><h3>先請 AURA 當教練</h3><p>學習新建 Part、選擇基準面（例如 Top Plane）、繪製矩形、標示尺寸，並確認草圖約束。</p><div class="prompt-card"><div class="row"><strong>提示詞</strong><button class="copy" type="button">複製</button></div><p class="say">我是 CAD 新手。教我在 SOLIDWORKS 建立一個新零件，讓草圖的矩形長 80 mm、寬 40 mm。每次只告訴我一個操作，說明預期結果，等我確認再繼續。</p></div></div></div>
+<div class="step"><b>2</b><div><h3>從草圖變成 3D</h3><p>將草圖拉伸 5 mm，然後建立兩個規定位置的通孔。若你的 LEO 支援相關建模技能，可請它執行；否則請它逐步引導手動操作。</p><div class="prompt-card"><div class="row"><strong>提示詞</strong><button class="copy" type="button">複製</button></div><p class="say">以目前開啟的底板草圖建立 5 mm 厚的零件。加入兩個 Ø5 mm 通孔，兩孔位於寬度中心，孔中心分別距左、右短邊 15 mm。先說明預計使用的特徵和尺寸，再讓我確認；如果你無法直接操作，請指導我手動完成。</p></div></div></div>
+<div class="step"><b>3</b><div><h3>理解既有模型並修改</h3><p>讓 AI 說明草圖與拉伸、孔等特徵的關係，再將長度改為 100 mm，保持兩孔的邊界距離規則不變。</p><div class="prompt-card"><div class="row"><strong>提示詞</strong><button class="copy" type="button">複製</button></div><p class="say">分析目前模型樹，告訴我哪些尺寸控制底板、哪些控制孔位。我的目標是把長度改成 100 mm，仍維持兩個孔中心各距短邊 15 mm、位於寬度中心。在修改前先說明會影響哪些特徵與需要重建的項目。</p></div></div></div>
+<div class="step"><b>4</b><div><h3>檢查並輸出工程圖</h3><p>先量測修改後的模型，再請 LEO 生成工程圖。務必自行查到目前長度、孔位置、厚度與標註是否一致。</p><div class="prompt-card"><div class="row"><strong>提示詞</strong><button class="copy" type="button">複製</button></div><p class="say">依目前底板模型建立一張 mm 單位的 A4 練習工程圖，包含俯視圖、側視圖及等角視圖。標示長、寬、厚、孔徑與孔位。列出生成後需要我人工核對的尺寸和設定；不要宣稱它已符合製造規範。</p></div></div></div>
+</div>
+<div class="note"><strong>成功的標準：</strong>不是 AI 生成了看起來正確的 3D 圖形，而是你可以修改尺寸、理解修改結果，並自行檢查它是否符合規格。這與軟體工程的可維護程式碼與驗收很相似。</div>
+</section>
+
+<section id="learn"><h2>新手建議學習路徑</h2><p class="lead">不必先完整學完 CAD 才接觸 AI。把 AI 變成學習過程的一部分，但保留親自操作及檢查。</p>
+<div class="tablewrap"><table><thead><tr><th>學習階段</th><th>學什麼</th><th>AI 如何幫忙</th></tr></thead><tbody>
+<tr><td>第一階段<br>零件基礎</td><td>介面、基準面、草圖、尺寸約束、拉伸、切除、圓角。</td><td>AURA 逐步教學；LEO 輔助解釋與修改。</td></tr>
+<tr><td>第二階段<br>參數化</td><td>模型樹、設計意圖、特徵依賴、修改後重建。</td><td>請 AI 解讀現有模型、提出修改方案及驗證點。</td></tr>
+<tr><td>第三階段<br>組合件</td><td>零件如何透過配合（Mate）組成可理解的結構。</td><td>讓 AI 建議結構、配合及潛在問題，再親自檢查。</td></tr>
+<tr><td>第四階段<br>工程圖</td><td>投影、比例、尺寸、公差概念。</td><td>AI 產生初稿，你負責正確性。</td></tr>
+<tr><td>第五階段<br>進階工程</td><td>材料、製造限制、結構分析與模擬。</td><td>請 AI 提供分析起點；由合格工程判斷與實測確認，不靠 AI 單獨下結論。</td></tr>
+</tbody></table></div>
+<p>官方 <a href="https://help.solidworks.com/2026/english/swtutorialonline/c_swtut_getting_started_online.htm?id=4">Getting Started 教學</a>依序有 Parts、Assemblies、Drawings。建議先完成第一個零件再開始嘗試複雜的 Spec to CAD。</p>
+<div class="note"><strong>我的建議：</strong>新手適合從簡單零件學起，有 CAD 經驗的讀者則可先驗證重複工作是否能由 AI 分擔。先完成一個可修改、可檢查的模型，不急著研究複雜設計，也不用因 AI 功能直接投入授權費用。</div>
+</section>
+
+<section id="sources"><h2>資料與使用限制</h2><p class="lead">內容依兩部影片的字幕、章節、說明及當前官方文件整理，查核日期：2026-12-22。此指南中的練習與提示詞是教學範例，尚未在各讀者的 SOLIDWORKS 版本實際執行。</p>
+<ol class="sources">
+<li><a href="https://www.youtube.com/watch?v=GtjG-36bjkY">Design and Process：SOLIDWORKS AI Update 2026</a>（2026-05-14）。</li>
+<li><a href="https://www.youtube.com/watch?v=c2XmLzcHfYE">Intelligent CAD/CAM Technology Ltd.：SOLIDWORKS 生成式 AI</a>（2026-04-24），含產品規劃。</li>
+<li><a href="https://www.solidworks.com/product/solidworks-design/ai-overview">官方 SOLIDWORKS AI Overview</a>、<a href="https://www.solidworks.com/product/solidworks-design/ai-virtual-companions">三個 Virtual Companions 的角色說明</a>。</li>
+<li><a href="https://help.solidworks.com/2026/english/SolidWorks/sldworks/t_accessing_virtual_companions.htm?id=1.0.0">Accessing Virtual Companions</a>、<a href="https://help.solidworks.com/2026/chinese/SolidWorks/sldworks/c_virtual_companions_generative_experiences.htm">Virtual Companions 與 Generative Experiences</a>。</li>
+<li><a href="https://help.solidworks.com/2026/english/WhatsNew/c_wn2026_ai_functionality_sp4_fd04.htm">AI Functionality (2026 SP4/FD04)</a>、<a href="https://help.solidworks.com/2026/english/SolidWorks/sldworks/c_commandmanager.htm">CommandManager</a>。</li>
+<li><a href="https://help.solidworks.com/2026/english/swtutorialonline/c_swtut_getting_started_online.htm?id=4">官方新手教學</a>、<a href="https://www.solidworks.com/support/system-requirements">官方系統需求</a>、<a href="https://blogs.solidworks.com/products/solidworks/how-to-run-solidworks-on-a-mac/">Mac 使用說明</a>。</li>
+</ol></section>
+</main><footer><div class="wrap">免費公開學習指南 · 非 SOLIDWORKS 官方文件 · 介面與授權以實際產品為準</div></footer>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const form=$('promptForm'), options={
+ aura:'請用初學者能理解的方式逐步教我。每次給我一個操作、對應的指令名稱及預期結果；等我確認後再繼續。',
+ leo:'先列出建模或修改計畫，指出需要確認的規格；確認後才執行可用技能。若不支援直接操作，請提供手動步驟。',
+ check:'先只讀取與分析目前模型，不要修改。逐項說明能檢查的條件、證據與尚未確認的事項。',
+ marie:'請區分已知資料、假設及仍需驗證的問題，提供研究與比較方法，不要把建議當成正式工程結論。'
+ };
+ function refresh(){
+  $('promptText').textContent=['目標：'+$('goal').value.trim(),'目前狀態：'+$('context').value.trim(),'規格與限制：'+$('constraints').value.trim(),'互動方式：'+options[$('agent').value],'驗證方式：'+$('verify').value.trim(),'如果資訊不足，先提出必要問題；不要自行猜測重要尺寸或限制。'].join('\n\n');
+  $('copyStatus').textContent='';
+ }
+ async function copy(text, status){
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch{}
+  if(!ok){const el=document.createElement('textarea');el.value=text;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();try{ok=document.execCommand('copy')}catch{}el.remove()}
+  status.textContent=ok?'已複製':'無法自動複製，請手動選取文字';
+ }
+ form.addEventListener('input',refresh); form.addEventListener('change',refresh);
+ $('reset').addEventListener('click',()=>{form.reset();refresh()});
+ $('copyMain').addEventListener('click',()=>copy($('promptText').textContent,$('copyStatus')));
+ document.querySelectorAll('.prompt-card').forEach(card=>{const button=card.querySelector('.copy');button.addEventListener('click',async()=>{await copy(card.querySelector('.say').textContent,button);setTimeout(()=>button.textContent='複製',1800)})});
+ const checks=[...document.querySelectorAll('.checklist input')];
+ function update(){const n=checks.filter(c=>c.checked).length;$('progressBar').style.width=(n/checks.length*100)+'%';$('progressText').textContent=n+' / '+checks.length+' 完成'}
+ checks.forEach(c=>c.addEventListener('change',update)); refresh();update();
+})();
+</script>
+</body></html>
