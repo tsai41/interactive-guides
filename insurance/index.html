@@ -60,7 +60,13 @@ main{padding:20px 0 55px}section{margin:30px 0 50px;scroll-margin-top:70px}h2{fo
 <canvas id="chart" class="chart" role="img" aria-label="不同保單年度的保費、癌症理賠、倍數或報酬率曲線；下方表格提供數值"></canvas><div id="legend" class="legend"></div><p id="chartNote" class="small"></p><details><summary>查看曲線數值</summary><div class="tablewrap"><table id="curveTable"></table></div></details></div>
 <div class="note"><strong>IRR 的意義：</strong>條件式資金回收率，不是投資收益或癌症發生率加權的期望報酬。多次現金流符號轉換可能沒有唯一 IRR，工具顯示「—」。未出險無給付也不代表 IRR 為零。不能把醫療損失忽略後，單純將高理賠 IRR 視為賺錢。</div>
 </section>
-<section id="market"><h2>保費行情與替代方案</h2><p>以公開費率、100萬元、20年繳、40歲為基準，不含折扣。男女商品承保對象不同，不能直接視為同一人的購買替代方案。</p>
+<section id="market"><h2>保費行情與替代方案</h2>
+<div class="card"><h3>外部查詢工具</h3><p>先查實際商品、同條件費率及保障，再回到本頁分析出險時點、還本扣抵和通膨，不必重複整理市場資料。</p><ul class="sources">
+<li><a href="https://insureclear.app/cancer">保單說得清・癌症險比較</a>：對照理賠條件、等待期與給付限制；另可查 <a href="https://insureclear.app/cancer/fubon/cib">CIB</a>、<a href="https://insureclear.app/cancer/cathay/mfb">MFB</a>、<a href="https://insureclear.app/cancer/cathay/fmc">FMC</a> 的商品分析。</li>
+<li><a href="https://insureclear.app/tools/premium">保單說得清・逐年保費試算</a> 或 <a href="https://finfo.tw/">Finfo 保險資訊站</a>：查詢其他商品、主附約及逐年保費。</li>
+<li><a href="https://insureclear.app/tools/irr">保單說得清・IRR 計算機</a>：手動輸入現金流，交叉驗算報酬率。</li>
+</ul><p class="small">上述為第三方參考，並非保險公司的正式報價或理賠承諾；仍應核對官方文件版本、投保條件及費率。本頁不會傳送試算輸入至這些網站。</p></div>
+<p>以公開費率、100萬元、20年繳、40歲為基準，不含折扣。男女商品承保對象不同，不能直接視為同一人的購買替代方案。</p>
 <div class="tablewrap"><table><thead><tr><th>公開商品</th><th>年繳標準保費</th><th>20年總費用</th><th>備註</th></tr></thead><tbody><tr><td>富邦 CIB 女性</td><td>35,900元</td><td>718,000元</td><td>至95歲</td></tr><tr><td>國泰 FMC 女性</td><td>32,700元</td><td>654,000元</td><td>至90歲</td></tr><tr><td>國泰 MFB 男性</td><td>36,100元</td><td>722,000元</td><td>至90歲</td></tr><tr><td>台灣人壽珍愛守護附約（女性／男性）</td><td>20,300／23,200元</td><td>406,000／464,000元</td><td>2021公開費率的參考值，無還本；需主約，銷售狀態及核保另確認。</td></tr></tbody></table></div>
 <details><summary>查看所選商品完整成人公開費率表</summary><p id="rateTableSource" class="small"></p><div class="tablewrap"><table id="rateTable"></table></div></details>
 <p>較低保費可能來自不同保障年期、附約制度、還本與額外給付等；不代表等效保障。應取得同年齡、同給付條件、含主約的正式不還本報價，再比較保費差額。</p>
