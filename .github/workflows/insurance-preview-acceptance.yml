@@ -1,0 +1,88 @@
+name: Insurance preview acceptance
+on:
+  push:
+    branches: ['insurance/reader-paths-and-evidence']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node --test insurance/calculator.test.js
+      - name: Exercise responsive reading journeys
+        run: |
+          python3 -m http.server 8765 > /tmp/insurance-http.log 2>&1 &
+          mkdir -p screenshots
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const [name, viewport] of [['desktop',{width:1366,height:900}],['mobile',{width:390,height:844}],['small-mobile',{width:320,height:740}]]){
+              const page=await browser.newPage({viewport, isMobile:name!=='desktop',hasTouch:name!=='desktop'});
+              const errors=[],external=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              page.on('request',r=>{if(!r.url().startsWith('http://localhost:8765/'))external.push(r.url());});
+              await page.goto('http://localhost:8765/insurance/');
+              const inspect=async(label)=>{
+                const state=await page.evaluate(()=>({active:document.querySelector('nav [aria-current]')?.textContent,visible:[...document.querySelectorAll('main>section:not([hidden])')].map(x=>x.id),viewport:innerWidth,body:document.documentElement.scrollWidth,nav:document.querySelector('nav .wrap').scrollWidth,navWidth:document.querySelector('nav .wrap').clientWidth,heading:document.querySelector('#calculator h2').getBoundingClientRect().top,chart:document.querySelector('#chart').getBoundingClientRect().top,settings:document.querySelector('.fields').getBoundingClientRect().top,premium:document.querySelector('#premium').value}));
+                console.log(name,label,JSON.stringify(state));
+                assert.equal(state.body,state.viewport,'page overflow '+label);
+                await page.screenshot({path:'screenshots/'+name+'-'+label+'.png'});
+                return state;
+              };
+              await inspect('start');
+              for(const [view,expected] of [['claim',['policies','conditions']],['money',['orientation','calculator']],['time',['calculator']],['market',['market']],['evidence',['sources']],['all',['start','policies','conditions','orientation','calculator','market','sources']]]){
+                await page.locator('nav a[data-view="'+view+'"]').click();
+                const s=await inspect(view);
+                assert.deepEqual(s.visible,expected);
+                if(view==='money'){
+                  await page.locator('#product').selectOption('MFB');
+                  await page.locator('#type').selectOption('waiting');
+                  assert.match(await page.locator('#metrics').innerText(),/25,300/);
+                  assert.equal(await page.locator('#year').isDisabled(),true);
+                  await page.locator('#type').selectOption('none');
+                  assert.match(await page.locator('#yearLabel').innerText(),/90/);
+                  await page.locator('#reset').click();
+                }
+                if(view==='time'){
+                  for(const mode of ['multiple','irr','real','amount']){
+                    await page.locator('#chartMode').selectOption(mode);
+                    assert.ok(await page.locator('#legend span').count()>=3);
+                  }
+                  await page.locator('#curves summary, #curvePanel summary').click();
+                  assert.ok(await page.locator('#curveTable tbody tr').count()>20);
+                  await page.locator('#curves summary, #curvePanel summary').click();
+                }
+                if(view==='market'){
+                  await page.locator('#alternative').fill('15000');
+                  assert.match(await page.locator('#investmentResult').innerText(),/差額累積/);
+                }
+              }
+              await page.locator('nav a[data-view="start"]').click();
+              await page.locator('#start a[href="#orientation"]').click();
+              assert.equal(await page.locator('#orientation').isVisible(),true);
+              await page.locator('nav a[data-view="start"]').click();
+              await page.locator('button[data-product="FMC"]').click();
+              assert.equal(await page.locator('#product').inputValue(),'FMC');
+              await page.locator('#age').fill('999');
+              assert.ok(await page.locator('#error').innerText());
+              await page.locator('#reset').click();
+              assert.equal(await page.locator('#error').innerText(),'');
+              assert.deepEqual(errors,[]);
+              assert.deepEqual(external,[]);
+              await page.close();
+              console.log(name,'PASS all reader paths, inputs and no external requests');
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: responsive-screenshots
+          path: screenshots/
