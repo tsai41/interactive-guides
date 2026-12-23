@@ -22,7 +22,7 @@ function setup(clamp=true) {
 function limits(clamp=false) {
   const p=products[$('product').value], maxAge=17+p.rates[$('term').value].length;
   $('age').max=maxAge;$('cover').max=p.maxCover;
-  if(clamp){$('age').value=Math.max(18,Math.min(maxAge,Number($('age').value)||40));$('cover').value=Math.max(50,Math.min(p.maxCover,Number($('cover').value)||100));}
+  if(clamp){$('age').value=Math.max(18,Math.min(maxAge,Number($('age').value)||25));$('cover').value=Math.max(50,Math.min(p.maxCover,Number($('cover').value)||100));}
   $('rateSource').textContent=p.source;
   $('rateTableSource').textContent=p.name+'｜年繳每萬元保額費率（元）｜'+p.source;
   const terms=Object.keys(p.rates), n=Math.max(...terms.map(t=>p.rates[t].length));
@@ -97,5 +97,5 @@ $('term').addEventListener('change',()=>{limits(true);render();});
 ['age','cover','type','year','inflation','alternative','investment'].forEach(id=>$(id).addEventListener('input',render));
 $('chartMode').addEventListener('change',draw);window.addEventListener('resize',draw);
 document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{$('product').value=b.dataset.product;setup();render();$('calculator').scrollIntoView();}));
-$('reset').addEventListener('click',()=>{$('product').value='CIB';$('term').value='20';$('age').value=40;$('cover').value=100;$('type').value='special';$('year').value=20;$('inflation').value=2;$('alternative').value='';$('investment').value=3;setup();render();});
+$('reset').addEventListener('click',()=>{$('product').value='CIB';$('term').value='20';$('age').value=25;$('cover').value=100;$('type').value='special';$('year').value=20;$('inflation').value=2;$('alternative').value='';$('investment').value=3;setup();render();});
 setup();render();
