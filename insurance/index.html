@@ -8,75 +8,113 @@
 :root{--ink:#223338;--muted:#53676b;--teal:#0b685e;--deep:#103c3c;--mist:#e9f3ef;--paper:#fbfaf6;--line:#d9e2dc;--warn:#8a5218;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}a{color:var(--teal);text-underline-offset:3px}button,input,select{font:inherit;color:inherit}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #cf904b;outline-offset:3px}
 .wrap{width:min(1100px,calc(100% - 48px));margin:auto}.site-head{background:#f6faf7;border-bottom:1px solid var(--line)}.head-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0}.brand{font-weight:850;color:var(--deep)}.hero{background:linear-gradient(126deg,#e1f0e9,#f9faf4);border-bottom:1px solid var(--line);padding:48px 0}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.17;letter-spacing:-.035em;margin:0 0 12px}.hero p{max-width:760px;color:#42625f;font-size:18px;margin:0}
-nav{position:sticky;top:0;z-index:5;background:#fbfaf6f5;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}nav .wrap{display:flex;gap:24px;overflow:auto;white-space:nowrap;padding:12px 0;font-weight:700;font-size:14px}
-main{padding:20px 0 55px}section{margin:30px 0 50px;scroll-margin-top:70px}h2{font-size:28px;line-height:1.25;margin:0 0 12px;color:var(--deep)}h3{font-size:19px;margin:0 0 8px}p{margin:0 0 12px}.small{font-size:14px;color:var(--muted)}.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;min-width:0}.card p:last-child{margin-bottom:0}.note{border-left:4px solid var(--teal);background:#e8f3ed;border-radius:0 12px 12px 0;padding:14px 17px;margin:16px 0}.warn{background:#f8eddc;border-color:#b68043;color:#644822}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:590px}th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf2ed;color:var(--deep);font-size:14px}tr:last-child td{border-bottom:0}td:first-child{font-weight:650}
+nav{position:sticky;top:0;z-index:5;background:#fbfaf6f5;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}nav .wrap{display:flex;gap:6px;overflow:auto;white-space:nowrap;padding:9px 0;font-weight:700;font-size:14px}nav a{padding:7px 12px;text-decoration:none;border-radius:8px}nav a[aria-current="page"]{background:var(--deep);color:white}.entry{display:block;text-decoration:none;color:var(--ink);transition:background .15s}.entry:hover{background:var(--mist)}.entry span{display:block;color:var(--teal);font-weight:750;margin-top:9px}.entry h3{color:var(--deep)}[hidden]{display:none!important}.view-note{margin:0 0 14px}.chart-head h3{margin:0}.chart-panel{margin-bottom:18px}.chart-panel .tablewrap{max-width:100%}
+main{padding:20px 0 55px}section{margin:30px 0 50px}section,#all,#curves,#settings,#curvePanel,#resultPane{scroll-margin-top:var(--nav-offset,70px)}.section-anchor{display:block;height:0}.mobile-action{display:none}.comparison-summary{margin:6px 0 16px}.comparison-summary h3{font-size:16px}.comparison-summary p{margin:0}h2{font-size:28px;line-height:1.25;margin:0 0 12px;color:var(--deep)}h3{font-size:19px;margin:0 0 8px}p{margin:0 0 12px}.small{font-size:14px;color:var(--muted)}.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;min-width:0}.card p:last-child{margin-bottom:0}.note{border-left:4px solid var(--teal);background:#e8f3ed;border-radius:0 12px 12px 0;padding:14px 17px;margin:16px 0}.warn{background:#f8eddc;border-color:#b68043;color:#644822}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:590px}th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf2ed;color:var(--deep);font-size:14px}tr:last-child td{border-bottom:0}td:first-child{font-weight:650}
 .lab{background:white;border:1px solid #bed3c9;border-radius:16px;overflow:hidden}.lab-head{background:#154b48;color:white;padding:18px 22px}.lab-head h3{margin:0}.lab-head p{font-size:14px;color:#d6e9e2;margin:4px 0 0}.lab-body{display:grid;grid-template-columns:300px 1fr}.fields{padding:22px;border-right:1px solid var(--line);background:#f7faf7}.field{margin:0 0 14px}.field label{display:block;font-weight:750;font-size:14px;margin-bottom:4px}.field input:not([type=range]),.field select{width:100%;padding:8px 10px;border:1px solid #c4d4cb;border-radius:8px;background:#fff}.field input[type=range]{width:100%;accent-color:var(--teal)}.field output{font-weight:750;color:var(--teal)}.output{padding:22px;min-width:0}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.metric{border-radius:10px;background:#edf5ef;padding:12px}.metric span{display:block;font-size:13px;color:var(--muted)}.metric strong{font-size:clamp(20px,3vw,27px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.output p{font-size:14px}.chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.chart-head select{padding:6px;border:1px solid var(--line);border-radius:7px;background:#fff}.chart{width:100%;height:280px;display:block}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:5px 0}.legend span:before{content:"";display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px;background:var(--color)}.button{border:1px solid #c7d9ce;background:#eef6f0;color:#245f53;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700}.error{color:#9a3412;font-weight:700}.sources li{margin:7px 0}footer{border-top:1px solid var(--line);padding:18px;color:var(--muted);font-size:13px}
-@media(max-width:760px){.wrap{width:calc(100% - 30px)}.hero{padding:30px 0}.grid,.lab-body{grid-template-columns:1fr}.fields{border-right:0;border-bottom:1px solid var(--line)}.output,.fields{padding:15px}h2{font-size:25px}.chart{height:250px}}
+@media(max-width:760px){.wrap{width:calc(100% - 30px)}.hero{padding:30px 0}.grid,.lab-body{grid-template-columns:1fr}.fields{border-right:0;border-bottom:1px solid var(--line)}.output,.fields{padding:15px}h2{font-size:25px}.chart{height:250px}nav .wrap{flex-wrap:wrap;gap:3px;padding:6px 0;white-space:normal}nav a{padding:7px 8px}.mobile-action{display:inline-block;margin:8px 0}.tablewrap:has(table[id]):before{content:"表格可左右滑動";display:block;position:sticky;left:0;padding:5px 10px;font-size:13px;color:var(--muted);background:#f7faf7;border-bottom:1px solid var(--line)}body[data-reader-view="time"] .lab-head{display:none}body[data-reader-view="time"] .output{grid-row:1}body[data-reader-view="time"] .fields{border-bottom:0;border-top:1px solid var(--line)}.chart-head select{max-width:100%}.tablewrap table:not([id]){display:block;min-width:0}.tablewrap table:not([id]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tablewrap table:not([id]) tbody,.tablewrap table:not([id]) tr,.tablewrap table:not([id]) td{display:block}.tablewrap table:not([id]) tr{border-bottom:1px solid var(--line)}.tablewrap table:not([id]) tr:last-child{border-bottom:0}.tablewrap table:not([id]) td{border:0;padding:9px 13px;overflow-wrap:anywhere}.tablewrap table:not([id]) td:first-child{background:#eaf2ed;color:var(--deep);font-weight:750}.tablewrap table:not([id]) td:not(:first-child):before{content:attr(data-label);display:block;color:var(--muted);font-size:13px;font-weight:750}}
 </style>
 <script src="products.js" defer></script><script src="calculator.js" defer></script><script src="app.js" defer></script>
 </head><body>
 <header class="site-head"><div class="wrap head-row"><strong class="brand">Interactive Guides · 保險</strong><a href="../">全部指南</a></div></header>
-<div class="hero"><div class="wrap"><h1>保險是轉嫁風險，<br>還是把保費留到未來？</h1><p>拆開癌症險的給付條件、累計保費與還本現金流，試算不同年齡確診時實際能取得多少資金，以及數十年後的購買力。</p></div></div>
-<nav><div class="wrap"><a href="#policies">商品分析</a><a href="#conditions">啟動條件</a><a href="#calculator">互動試算</a><a href="#market">行情與替代方案</a><a href="#sources">資料來源</a></div></nav>
-<main class="wrap">
-<section id="policies"><h2>癌症險：保障與還本的取捨</h2><p class="small">依公開資料查核於 2026-12-23；商品名稱與公開費率供比較；以下均為分析摘要，非原始保單或正式報價。</p>
+<div class="hero"><div class="wrap"><h1>這張癌症險，真的能幫我什麼？</h1><p>從你最在意的問題開始，了解理賠、實際保障、保費、還本與未來購買力。用富邦 CIB、國泰 MFB／FMC 作為公開案例，不需要懂保險或財務公式。</p></div></div>
+<nav aria-label="依問題選擇閱讀方式"><div class="wrap"><a href="#start" data-view="start">先看懂</a><a href="#conditions" data-view="claim">生病怎麼賠</a><a href="#calculator" data-view="money">錢花去哪</a><a href="#curves" data-view="time">時間曲線</a><a href="#market" data-view="market">比較選擇</a><a href="#sources" data-view="evidence">查證條款</a><a href="#all" data-view="all">完整分析</a></div></nav>
+<main class="wrap" id="all">
+<section id="start" data-views="start">
+<h2>你最想弄懂什麼？</h2>
+<div class="note"><strong>先抓住一件事：</strong> 買保險不只是看能不能拿回保費，而是看事故發生時有沒有足夠的財務支援。先問自己最擔心哪種損失，再比較保障額度、理賠限制與負擔得起的保費。</div>
+<div class="grid">
+<a class="card entry" href="#conditions" data-view="claim"><h3>如果我得癌症，能領多少？</h3><p>初期、重度、第一年、等待期內：為什麼同樣100萬保額也可能領不到100萬。</p><span>看理賠條件</span></a>
+<a class="card entry" href="#calculator" data-view="money"><h3>繳了幾十年，錢拿得回來嗎？</h3><p>區分保費、理賠、扣抵、滿期返還和真正年化回收，不被「還106%」誤導。</p><span>看保費與還本</span></a>
+<a class="card entry" href="#curves" data-view="time"><h3>越晚出險，保障還有多少？</h3><p>直接比較不同年齡的累計保費、給付倍數、IRR 和通膨後購買力。</p><span>看時間曲線</span></a>
+<a class="card entry" href="#market" data-view="market"><h3>有沒有比較便宜的選擇？</h3><p>比較不還本、定期、終身及主附約，檢查相同保額是不是相同保障。</p><span>看市場與替代方案</span></a>
+<a class="card entry" href="#orientation" data-view="money"><h3>這是風險轉嫁，還是投資包裝？</h3><p>把契約保障、實際財務轉嫁、資金配置分開判斷。</p><span>看商品定位</span></a>
+<a class="card entry" href="#sources" data-view="evidence"><h3>想自己看條款、驗算數字</h3><p>直接查正式版本、第三方差異、費率與試算限制。</p><span>看證據與參考工具</span></a>
+</div>
+<div class="card" style="margin-top:16px"><h3>先懂四個詞</h3><p><strong>保費</strong>：你付的錢。<strong>保額</strong>：給付用的計算基準，不是每次必得的金額。<strong>等待期</strong>：生效後特定期間內發生疾病可能不給付。<strong>還本</strong>：契約約定某些事件或期限給付，可能須扣掉已應領的理賠。這和把錢放進可隨時提領的帳戶不同。</p><p class="small">需求優先的閱讀方式參考 <a href="https://lia-roc.org.tw/?catg_id=8&amp;temp_menu_title=%E9%A0%90%E8%A8%AD%E9%81%B8%E5%96%AE">壽險公會人身保險投保指南</a>；按情境比較條款與費率的方式參考 <a href="https://insureclear.app/cancer">保單說得清癌症險比較</a>。</p></div>
+</section>
+<section id="policies" data-views="start claim"><h2>癌症險：保障與還本的取捨</h2><p class="small">依公開資料查核於 2026-12-23；商品名稱與公開費率供比較；以下均為分析摘要，非原始保單或正式報價。</p>
 <div class="grid">
 <article class="card"><h3>富邦 真馨守護 CIB</h3><p>女性｜10、20、30年繳｜至95歲祝壽。重度癌症第二年起為保額與累計標準保費106%取高，女性特定癌症再加碼。繳費期間符合重度癌症即有豁免，另有特定事故失能豁免。</p><p class="small">特定手術2%、嚴重頭部創傷或三度燒燙傷10%。</p><button class="button choose" data-product="CIB">試算 CIB</button></article>
 <article class="card"><h3>國泰 豪康愛 MFB</h3><p>男性｜10、20年繳｜至90歲。重度癌症固定一次金，第二年度起才有癌症豁免；特定癌症加成限大腸、直腸、肛門及男性生殖器官等約定類別。</p><p class="small">指定攝護腺手術2%、意外骨折依部位與程度給付。</p><button class="button choose" data-product="MFB">試算 MFB</button></article>
 <article class="card"><h3>國泰 好康愛 FMC</h3><p>女性｜10、20年繳｜至90歲。癌症及豁免架構與 MFB 類似，特定癌症為乳房及女性生殖器官等指定類別。</p><p class="small">指定尿失禁與骨盆底等手術2%、意外骨折保障。</p><button class="button choose" data-product="FMC">試算 FMC</button></article>
 </div>
 <div class="note"><strong>共同判斷：混合型，有明顯還本設計。</strong> 年輕時第二年起的重度癌症一次金有實質轉嫁價值，但首年低額、輕度給付及固定金額老化限制實用性。三者均無解約金；給付須扣抵身故／滿期返還，不能視為一筆獨立的儲蓄。缺少等保障的純保障報價與精算資料，不能推論保費有多少比例用於還本。</div></section>
-<section id="conditions"><h2>發生什麼情況才會理賠？</h2><div class="tablewrap"><table><thead><tr><th>情境（100萬保額）</th><th>富邦 CIB</th><th>國泰 MFB／FMC</th></tr></thead><tbody>
-<tr><td>等待期內罹癌</td><td colspan="2">等待期內無癌症給付；需確認首次確診與病理等診斷證據，不是所有疑似癌症都可請領。</td></tr>
+<section id="conditions" data-views="claim"><h2>發生什麼情況才會理賠？</h2><div class="tablewrap"><table><thead><tr><th>情境（100萬保額）</th><th>富邦 CIB</th><th>國泰 MFB／FMC</th></tr></thead><tbody>
+<tr><td>生效後90日內罹癌</td><td colspan="2">癌症不給付、契約繼續；等待期或停效期間曾確診可能不符合日後的首次罹癌定義，不代表第91日就能重新請領。疾病等待期另為30日；須核對診斷、病理證據及約定分級。</td></tr>
 <tr><td>首年等待期後確診</td><td>初期、輕度或重度：標準年繳保費×106%；重度符合豁免</td><td>同樣低額給付；首年重度不豁免</td></tr>
 <tr><td>初期／輕度</td><td colspan="2">第二年起10萬，合計一次。例：第一期乳癌、攝護腺癌或大腸直腸癌在約定輕度項目，非一律100萬。</td></tr>
 <tr><td>首次重度</td><td>第二年起100萬與累計標準保費106%取大</td><td>第二年起100萬</td></tr>
-<tr><td>先輕後重／復發</td><td colspan="2">先領初期／輕度，重度需扣除該額；重度一次，並非每次轉移或復發均賠。</td></tr>
-<tr><td>特定重度加碼</td><td>女性：指定重度乳房、生殖器官及皮膚等</td><td>限商品指定癌症類別；首次重度確診須符合，額外給付依保單年度提高。</td></tr>
+<tr><td>先輕後重／復發</td><td colspan="2">先領初期／輕度，重度給付須扣除依約定應領金額；重度一次，不因轉移或復發再次給付。</td></tr>
+<tr><td>特定重度加碼</td><td>女性指定重度乳房、生殖器官及皮膚等；同樣第2年起10%，第6年起50%。</td><td>限商品指定癌症類別；首次重度符合指定類別才加碼，第2至5年為保額10%至40%，第6年起50%。</td></tr>
 <tr><td>額外給付</td><td>附加給付有指定手術、傷病及程度門檻，並非一般醫療費用皆可理賠。</td><td>附加給付受指定手術、骨折部位、程度、次數及事故認定限制。</td></tr>
 <tr><td>還本與解約</td><td>95歲祝壽／身故依條款返還基礎扣抵給付；無解約金。</td><td>90歲滿期／身故按應繳總額106%扣抵；無解約金。提前終止可能僅退當期未到期保費。</td></tr>
-</tbody></table></div><div class="note warn"><strong>注意：</strong>疾病分級以契約為準，不等於醫學分期的直覺判斷。若重度在首年已領取低額給付，次年不會自動補至100萬。此處為條件比較，不是實際拒賠率。</div></section>
-<section id="calculator"><h2>不同確診時間，資金差多少？</h2>
-<div class="lab"><div class="lab-head"><h3>保單現金流試算</h3><p>全部在瀏覽器執行；不需要姓名、生日或保單號碼，不儲存輸入值。</p></div><div class="lab-body">
-<div class="fields">
+</tbody></table></div><div class="note warn"><strong>注意：</strong>疾病分級以契約為準，不等於醫學分期的直覺判斷。若重度在首年已領取低額給付，次年不會自動補至100萬。此處為條件比較，不是實際拒賠率。</div><p><a href="#calculator" data-view="money" class="button">試算不同理賠情境</a></p></section>
+<section id="orientation" data-views="money"><h2>這張保單是保障、風險轉嫁，還是投資包裝？</h2>
+<p>三者不是互斥類別。保障是契約承諾；風險轉嫁是保障在事故當下實際承擔的財務損失；還本則是另一組有條件且延後的現金流。即使商品有還本，也不等於投資型保單或具備投資收益。</p>
+<div class="tablewrap"><table><thead><tr><th>評估角度</th><th>CIB</th><th>MFB／FMC</th></tr></thead><tbody>
+<tr><td>名義保障</td><td>癌症一次金至95歲，指定癌症與附加風險、豁免；不限醫療費用核銷。</td><td>癌症一次金至90歲，指定癌症、特定手術與骨折；重度豁免從第2年開始。</td></tr>
+<tr><td>實際風險轉嫁</td><td>第2年後重度100萬（或保費基礎較高者）；初期／輕度10萬。首年低額及等待期限制較大。</td><td>第2年後重度100萬，初期／輕度10萬。首年癌症低額且無重度豁免；晚年固定額度也受通膨侵蝕。</td></tr>
+<tr><td>資金配置／還本</td><td>95歲或身故才有約定返還，無解約金，且須扣抵應領給付。不能把它視為可隨時提領的存款。</td><td>90歲或身故返還基礎為約定應繳保費的106%，扣抵應領給付；沒有解約金。不是6%年化收益。</td></tr>
+<tr><td>綜合判斷</td><td colspan="2"><strong>保障與還本混合型。</strong> 符合條件的早期重度事故確實有風險轉嫁，長期無事故的返還是資金配置特徵；尚無同保障完整報價與精算成本拆分，不能斷言保費主要投入儲蓄或產品只是包裝投資。</td></tr>
+</tbody></table></div>
+<p class="small">本表以100萬元保額為例；「早期」指投保後較早的合格保單年度，不指癌症分級。依下方官方條款及第三方逐項對照。</p>
+<div class="note"><strong>如何驗證保障是否足夠？</strong> 比較首次事故實質給付與治療自費、收入中斷、照護及其他既有保障的資金缺口；沒有可核實的費用及收入需求資料，不判定100萬元足夠。另一項檢查是無理賠返還的年化與實質購買力，以及同保障不還本方案所省的保費能否保有流動性。這些是不同問題；不能把省下的保費、自存資產和原保單理賠重複算成獲利。</div>
+</section>
+<section id="calculator" data-views="money time"><span id="curves" class="section-anchor" aria-hidden="true"></span><h2 id="calculatorTitle">保費、理賠與還本試算</h2>
+<div class="lab"><div class="lab-head"><h3>保單現金流試算</h3><p>全部在瀏覽器執行；不需要姓名、生日或保單號碼，不儲存輸入值。</p><button type="button" class="button mobile-action" data-calculator-views="money" data-scroll-to="resultPane">直接看目前試算結果</button></div><div class="lab-body">
+<div class="fields" id="settings">
 <div class="field"><label for="product">商品</label><select id="product"><option>CIB</option><option>MFB</option><option>FMC</option></select></div>
 <div class="field"><label for="term">繳費年期</label><select id="term"></select></div>
 <div class="field"><label for="age">假設投保保險年齡</label><input type="number" id="age" min="18" max="55" step="1" value="25"></div>
 <div class="field"><label for="cover">保額（萬元）</label><input type="number" id="cover" min="50" max="500" step="1" value="100"></div>
 <div class="field"><label for="premium">公開標準年繳保費（元）</label><input id="premium" readonly><p class="small" id="rateSource"></p></div>
-<div class="field"><label for="type">事件</label><select id="type"><option value="mild">首次初期／輕度癌症</option><option value="severe">首次一般重度癌症</option><option value="special" selected>首次特定重度癌症</option><option value="waiting">投保第60日確診</option><option value="none">未理賠至滿期</option><option value="death">未理賠先身故</option><option value="surrender">年度末解約（未理賠）</option></select></div>
-<div class="field"><label for="year">事故保單年度：<output id="yearLabel"></output></label><input type="range" id="year" min="1" max="55" value="20"></div>
+<div class="field" data-calculator-views="money"><label for="type">事件</label><select id="type"><option value="mild">首次初期／輕度癌症</option><option value="severe">首次一般重度癌症</option><option value="special" selected>首次特定重度癌症</option><option value="waiting">投保第60日確診</option><option value="none">未理賠至滿期</option><option value="death">未理賠先身故</option><option value="surrender">年度末解約（未理賠）</option></select></div>
+<div class="field" data-calculator-views="money"><label for="year">事故保單年度：<output id="yearLabel"></output></label><input type="range" id="year" min="1" max="55" value="20"></div>
 <div class="field"><label for="inflation">年通膨率：<output id="infLabel"></output></label><input type="range" id="inflation" min="0" max="5" step=".5" value="2"></div>
 <button class="button" id="reset">重設公開範例</button>
-<p class="small">預設25歲為通用近似範例，並非個人投保資料；可自行修改年齡。假設標準體年繳、保額不變、無折扣及停效。第 n 年事件為年度末前一天，癌症已符合條款；等待期情境另設為第60日。</p>
+<p class="small" data-calculator-views="time">所有試算在瀏覽器內執行，不儲存輸入值。</p><p class="small">預設25歲為通用近似範例，並非個人投保資料；可自行修改年齡。假設標準體年繳、保額不變、無折扣及停效。第 n 年事件為年度末前一天，癌症已符合條款；等待期情境另設為第60日。</p><button type="button" class="button mobile-action" data-calculator-views="time" data-scroll-to="curvePanel">查看更新曲線</button><button type="button" class="button mobile-action" data-calculator-views="money" data-scroll-to="resultPane">查看更新結果</button>
 </div><div class="output">
-<p class="small" id="summary"></p><p id="error" class="error" role="alert"></p><div id="results" aria-live="polite">
+<p class="small" id="summary"></p><p id="error" class="error" role="alert"></p><div id="curvePanel" class="chart-panel" data-calculator-views="time"><button type="button" class="button mobile-action" data-scroll-to="settings">調整試算條件</button><p class="small">橫軸是約略出險年齡；每個點代表獨立首次確診，不是發病機率或累計理賠。</p><div class="chart-head"><h3>不同年齡首次確診</h3><label>查看 <select id="chartMode"><option value="amount">名目保費與理賠</option><option value="multiple">理賠／已繳保費倍數</option><option value="irr">條件式年化 IRR</option><option value="real">理賠實質購買力</option></select></label></div>
+<canvas id="chart" class="chart" role="img" aria-label="不同保單年度的保費、癌症理賠、倍數或報酬率曲線；下方表格提供數值"></canvas><div id="legend" class="legend"></div><p id="chartNote" class="small"></p><details><summary>查看曲線數值</summary><div class="tablewrap"><table id="curveTable"></table></div></details></div>
+<div id="resultPane" data-calculator-views="money"><button type="button" class="button mobile-action" data-scroll-to="settings">修改試算條件</button><div id="results" aria-live="polite"><div class="note comparison-summary"><h3>若一路未理賠，到滿期能拿回多少？</h3><p id="noClaimComparison"></p></div>
 <div class="metrics" id="metrics"></div><div class="note" id="deduction"></div>
 <h3>截至事故與整份契約的差異</h3><div class="tablewrap"><table id="resultTable"></table></div>
 <p class="small" id="waiverNote"></p>
 <h3>通膨敏感度（投保時購買力）</h3><div class="tablewrap"><table id="sensitivity"></table></div>
-</div></div></div></div>
-<div class="card" style="margin-top:16px"><div class="chart-head"><h3>不同保單年度的獨立首次確診情境</h3><label>查看 <select id="chartMode"><option value="amount">名目保費與理賠</option><option value="multiple">理賠／已繳保費倍數</option><option value="irr">條件式年化 IRR</option><option value="real">理賠實質購買力</option></select></label></div>
-<canvas id="chart" class="chart" role="img" aria-label="不同保單年度的保費、癌症理賠、倍數或報酬率曲線；下方表格提供數值"></canvas><div id="legend" class="legend"></div><p id="chartNote" class="small"></p><details><summary>查看曲線數值</summary><div class="tablewrap"><table id="curveTable"></table></div></details></div>
+</div></div></div></div></div>
 <div class="note"><strong>IRR 的意義：</strong>條件式資金回收率，不是投資收益或癌症發生率加權的期望報酬。多次現金流符號轉換可能沒有唯一 IRR，工具顯示「—」。未出險無給付也不代表 IRR 為零。不能把醫療損失忽略後，單純將高理賠 IRR 視為賺錢。</div>
 </section>
-<section id="market"><h2>保費行情與替代方案</h2>
-<div class="card"><h3>外部查詢工具</h3><p>先查實際商品、同條件費率及保障，再回到本頁分析出險時點、還本扣抵和通膨，不必重複整理市場資料。</p><ul class="sources">
-<li><a href="https://insureclear.app/cancer">保單說得清・癌症險比較</a>：對照理賠條件、等待期與給付限制；另可查 <a href="https://insureclear.app/cancer/fubon/cib">CIB</a>、<a href="https://insureclear.app/cancer/cathay/mfb">MFB</a>、<a href="https://insureclear.app/cancer/cathay/fmc">FMC</a> 的商品分析。</li>
-<li><a href="https://insureclear.app/tools/premium">保單說得清・逐年保費試算</a> 或 <a href="https://finfo.tw/">Finfo 保險資訊站</a>：查詢其他商品、主附約及逐年保費。</li>
-<li><a href="https://insureclear.app/tools/irr">保單說得清・IRR 計算機</a>：手動輸入現金流，交叉驗算報酬率。</li>
-</ul><p class="small">上述為第三方參考，並非保險公司的正式報價或理賠承諾；仍應核對官方文件版本、投保條件及費率。本頁不會傳送試算輸入至這些網站。</p></div>
+<section id="market" data-views="market"><h2>保費行情與替代方案</h2>
 <p>以公開費率、100萬元、20年繳、40歲為基準，不含折扣。男女商品承保對象不同，不能直接視為同一人的購買替代方案。</p>
 <div class="tablewrap"><table><thead><tr><th>公開商品</th><th>年繳標準保費</th><th>20年總費用</th><th>備註</th></tr></thead><tbody><tr><td>富邦 CIB 女性</td><td>35,900元</td><td>718,000元</td><td>至95歲</td></tr><tr><td>國泰 FMC 女性</td><td>32,700元</td><td>654,000元</td><td>至90歲</td></tr><tr><td>國泰 MFB 男性</td><td>36,100元</td><td>722,000元</td><td>至90歲</td></tr><tr><td>台灣人壽珍愛守護附約（女性／男性）</td><td>20,300／23,200元</td><td>406,000／464,000元</td><td>2021公開費率的參考值，無還本；需主約，銷售狀態及核保另確認。</td></tr></tbody></table></div>
 <details><summary>查看所選商品完整成人公開費率表</summary><p id="rateTableSource" class="small"></p><div class="tablewrap"><table id="rateTable"></table></div></details>
-<p>較低保費可能來自不同保障年期、附約制度、還本與額外給付等；不代表等效保障。應取得同年齡、同給付條件、含主約的正式不還本報價，再比較保費差額。</p>
-<div class="card"><h3>把保費差額留在自己手中</h3><div class="grid"><div class="field"><label for="alternative">替代方案每年總保費（元，含主約）</label><input id="alternative" type="number" min="0" max="10000000" step="100" placeholder="輸入正式報價或假設"></div><div class="field"><label for="investment">假設年化報酬率（%）</label><input id="investment" type="number" min="0" max="10" step=".5" value="3"></div><div><p class="small">至所選商品滿期的差額累積</p><h3 id="investmentResult">請輸入替代保費</h3><p class="small" id="investmentReal"></p></div></div><p class="small">只適用同繳費年期、固定保費的比較假設。投入期初，報酬率非保證，未計稅費及波動；不包含替代保單是否理賠。定期險逐年調整保費者不能直接套用。</p></div>
+<h3>替代方案不能只看首年</h3>
+<div class="tablewrap"><table><thead><tr><th>不還本參考</th><th>對照100萬保額的癌症保障</th><th>成本與限制</th></tr></thead><tbody>
+<tr><td>台灣人壽珍愛守護<br><a href="https://insureclear.app/cancer/taiwanlife/h1698b6f59d">保單說得清費率／條件</a> · <a href="https://finfo.tw/products/NTCC0507-%E5%8F%B0%E7%81%A3%E4%BA%BA%E5%A3%BD%E7%8F%8D%E6%84%9B%E5%AE%88%E8%AD%B7%E9%98%B2%E7%99%8C%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA%E9%99%84%E7%B4%84-2024-10-01">Finfo 2024-10版</a> · <a href="https://www.i835.com.tw/product/prod_info.php?no=28740">保險e聊站</a></td><td>終身附約至110歲保單年度末；初期／輕度10萬，首年等待期後重度可依約給100萬（扣除已申領初／輕度）；重度給付後附約終止。等待期內罹癌退費並終止。</td><td>上表為2021年公開費率，不代表現售版本正式報價；沒有身故／滿期給付，需另計主約及附約存續條件。</td></tr>
+<tr><td>臻新關懷一年期附約<br><a href="https://insureclear.app/cancer/skl/tcr">TCR 費率／條件</a> · <a href="https://www.taishinlife.com.tw/portal/portal-api/File/102518">台新人壽同名正式條款</a></td><td>90日等待期；首年初／輕度5萬、重度25萬，續保年度分別20萬及100萬；續保年度特定重度另50萬，重度後附約終止。依官方第7–9條。</td><td>第三方以新光名義的2025-01-16費率表整理：40歲女性首年1,250元、同齡續保8,220元，60歲續保23,040元；不保證續保費率，最晚續保80歲。須確認現行商品代碼、主約及完整年度報價，不能把舊費率當新報價。</td></tr>
+</tbody></table></div>
+<p>兩項僅為供詢價的候選，不是等效保障：主附約制度、首年、保障期間、特定疾病、豁免、重度後契約存續均不同。比較同樣保障時應納入主約及全期逐年保費；比較相同預算時，應另核對真正能買到的給付額。由於沒有同條件完整現售報價，還本附加成本及等預算保障倍數均未確認。</p>
+<div class="card"><h3>把保費差額留在自己手中</h3><p>參考 <a href="https://sgwealth.ca/services/life-insurance/critical-illness/return-of-premium/">SG Wealth Management 的還本重大疾病險比較方法</a>：把不還本方案的保費差額與無理賠返還放在同一時間終點比較。該來源為海外案例，其保費、商品條件和投資假設不適用台灣。</p><p id="comparisonBasis" class="small"></p><p class="small"><a href="#calculator" data-view="money">修改比較用商品、年齡、年期或保額</a></p><div class="grid"><div class="field"><label for="alternative">替代方案每年總保費（元，含主約）</label><input id="alternative" type="number" min="0" max="10000000" step="100" placeholder="輸入正式報價或假設"></div><div class="field"><label for="investment">假設年化報酬率（%）</label><input id="investment" type="number" min="0" max="10" step=".5" value="3"></div><div><p class="small">至所選商品滿期的差額累積</p><h3 id="investmentResult">請輸入替代保費</h3><p class="small" id="investmentReal"></p></div></div><p class="small">只適用雙方無事故、同繳費年期、固定保費的比較假設。投入期初，報酬率非保證，未計稅費及波動；不包含替代保單是否理賠。定期險逐年調整保費者不能直接套用。</p></div>
 </section>
-<section id="sources"><h2>公開來源與模型邊界</h2><ul class="sources">
-<li>富邦 CIB：<a href="https://www.fubon.com/life/product/personal/health/CIB">官方商品／條款與 DM</a>（2026-10-23 版；條款第2、13–21條、附表；DM第4、5頁費率與投保規則）。</li>
+<section id="sources" data-views="evidence"><h2>公開來源與模型邊界</h2><div class="card"><h3>外部分析交叉查證</h3>
+<p>以下不是把網站列成書籤，而是以同版本及同口徑資料檢查本頁主張。第三方可能同樣取材自正式條款，並非彼此獨立的精算證據。</p>
+<div class="tablewrap"><table><thead><tr><th>核對項目</th><th>外部資料與分析</th><th>本頁處理</th></tr></thead><tbody>
+<tr><td>三款商品的理賠門檻</td><td>保單說得清：<a href="https://insureclear.app/cancer/fubon/cib">CIB</a>、<a href="https://insureclear.app/cancer/cathay/mfb">MFB</a>、<a href="https://insureclear.app/cancer/cathay/fmc">FMC</a>。三者癌症等待期90日、首年低額、後續重度一次金及還本扣抵通過交叉核對。</td><td>依官方條款解讀；特別保留 CIB 首年豁免與重度保費基礎差異。</td></tr>
+<tr><td>條款版本與公開行情</td><td>Finfo：<a href="https://finfo.tw/products/MFB-%E5%9C%8B%E6%B3%B0%E4%BA%BA%E5%A3%BD%E8%B1%AA%E5%BA%B7%E6%84%9B%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E4%BF%9D%E9%9A%AA%E5%A4%96%E6%BA%A2%E5%9E%8B-2026-10-27?version=new">MFB 2026-10-27</a>、<a href="https://finfo.tw/products/FMC-%E5%9C%8B%E6%B3%B0%E4%BA%BA%E5%A3%BD%E5%A5%BD%E5%BA%B7%E6%84%9B%E9%98%B2%E7%99%8C%E5%AE%9A%E6%9C%9F%E4%BF%9D%E9%9A%AA%E5%A4%96%E6%BA%A2%E5%9E%8B-2026-10-27?version=new">FMC 2026-10-27</a> 分列現售／舊版。保單說得清引2026-07-17上傳費率表，40歲100萬10年期 MFB 66,000元、FMC 58,500元；20年期分別36,100元、32,700元，與本頁同齡數值相符。</td><td>仍以官方DM作費率基準；10年期已核對代表性樣本，未逐筆確認現行費率及實際折扣。</td></tr>
+<tr><td>還本基礎</td><td>第三方摘要有時將返還寫成已繳保費，國泰正式條款第2條則以約定應繳保費及應領給付計算；CIB 定義的繳費年度在祝壽及豁免後仍有待釐清。</td><td>不把豁免當已實繳或現金給付；CIB 保留模型邊界。未出險與出險的返還不同。</td></tr>
+</tbody></table></div>
+</div>
+<p class="small">資料核對日：2026-12-23。官方文件為條款及費率優先證據；上方外部分析表記錄交叉查核結果。</p><ul class="sources">
+<li>富邦 CIB：<a href="https://www.fubon.com/life/product/personal/health/CIB">官方商品</a>、<a href="https://www.fubon.com/life/api/v1/files/13405/download/%E5%AF%8C%E9%82%A6%E4%BA%BA%E5%A3%BD%E7%9C%9F%E9%A6%A8%E5%AE%88%E8%AD%B7%E9%98%B2%E7%99%8C%E7%B5%82%E8%BA%AB%E5%81%A5%E5%BA%B7%E4%BF%9D%E9%9A%AA.pdf">正式條款</a>、<a href="https://www.fubon.com/life/api/v1/files/13407/download/%E4%B8%8B%E8%BC%89%E5%95%86%E5%93%81DM.pdf">官方 DM</a>（2026-10-23 版；條款第2、13–21條、附表；DM第4、5頁費率與投保規則）。</li>
 <li>國泰 MFB：<a href="https://www.cathaylife.com.tw/official/products/health-illness/mfb">官方商品</a>、<a href="https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-illness/MFB.pdf">正式條款</a>（2026-10-27 版，第2、10–18、23條及附表）。10年期參考<a href="https://www.cathaylife.com.tw/cathaylife/-/media/52127bc8dcf349198e5b4c93459df0fa.pdf?sc_lang=zh-tw">2026-01 官方 DM</a>。</li>
-<li>國泰 FMC：<a href="https://www.cathaylife.com.tw/official/products/health-illness/fmc">官方商品</a>、<a href="https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-illness/FMC.pdf">正式條款</a>，10年期參考<a href="https://www.cathaylife.com.tw/cathaylife/-/media/cb3c21b649b746118e747e9fde4302a5.pdf?sc_lang=zh-tw">2026-01 官方 DM</a>。</li>
+<li>國泰 FMC：<a href="https://www.cathaylife.com.tw/official/products/health-illness/fmc">官方商品</a>、<a href="https://www.cathaylife.com.tw/official/content/dam/cathaylife-official/files/products/health-illness/FMC.pdf">正式條款</a>（2026-10-27版，第2、10–18、23條及附表），10年期參考<a href="https://www.cathaylife.com.tw/cathaylife/-/media/cb3c21b649b746118e747e9fde4302a5.pdf?sc_lang=zh-tw">2026-01 官方 DM</a>。</li>
 <li>國泰 MFB、FMC 20年期：<a href="https://www.cathaybk.com.tw/cathaybk/-/media/1dac104425844c2085a13dd4eb69bac0.pdf?sc_lang=en">國泰世華 2026-10 通路 DM</a>第2頁費率表。舊版10年期應再確認現行費率。</li>
 <li>台灣人壽比較：<a href="https://insureclear.app/cancer/taiwanlife/h1698b6f59d">公開費率整理</a>（保發中心2021-07-28上傳費率表，第三方整理）。</li>
-</ul><p class="small">計算器只模擬單次首次癌症、無後續事故且存活至期限，或互斥的無理賠身故／解約。豁免僅停止未來現金支出；非額外給付。CIB 豁免後祝壽金的實際繳費年度定義須書面確認，模型展示原定年期基準與按確診年度計的較低參考值（若結果有差）。其他手術、骨折、失能、先輕後重、不足歲、折扣及減額未建模，需依契約另算。不構成承保、理賠或投資保證。</p></section>
+</ul><div class="card"><h3>其他查詢與驗算入口</h3><ul class="sources">
+<li><a href="https://insprod.tii.org.tw/">保發中心保險商品資料庫</a>：查詢送存條款及費率。檢查入口可用；商品搜尋有驗證碼，未直接取得本次各份送存費率。</li>
+<li><a href="https://insureclear.app/cancer">保單說得清癌症險比較</a>、<a href="https://insureclear.app/tools/premium">逐年保費工具</a>：對照其他一次金商品、自然保費及主附約整體成本。</li>
+<li><a href="https://finfo.tw/">Finfo</a>、<a href="https://my83.com.tw/package/search">MY83 保單搜尋</a>、<a href="https://3i-life.com.tw/product/insuranceCombination">Triple-I 保費組合</a>：查替代商品；僅查閱公開頁面，未提交任何個人投保條件或取得正式報價。</li>
+<li><a href="https://insureclear.app/tools/irr">保單說得清 IRR</a>、<a href="https://findeck.tw/tools/irr/">FinDeck IRR</a>：可參考現金流算法；自訂現金流須以同時間點及期數輸入，非整年事件應使用日期法。未將本頁輸入送至外站。</li>
+<li><a href="https://i583.ai/tools/policy-cash-flow">i583.AI 保險現金流教學</a>：公開說明可讀，互動工具須登入，未驗證其試算結果。Triple-I IRR及保險e聊站 IRR工具無法透過本次查證管道開啟，不列為驗算證據。</li>
+</ul><p class="small">外部入口僅供自主查證，無預填或自動傳送試算參數；公開工具功能與版本可能變更。勿提交個人保單或健康資訊。</p></div><p class="small">計算器只模擬單次首次癌症、無後續事故且存活至期限，或互斥的無理賠身故／解約。豁免僅停止未來現金支出；非額外給付。CIB 豁免後祝壽金的實際繳費年度定義須書面確認，模型展示原定年期基準與按確診年度計的較低參考值（若結果有差）。其他手術、骨折、失能、先輕後重、不足歲、折扣及減額未建模，需依契約另算。不構成承保、理賠或投資保證。</p></section>
 </main><footer><div class="wrap">獨立公開學習資源 · 不刊載原始保單及個人資料 · 不蒐集試算資料</div></footer></body></html>
