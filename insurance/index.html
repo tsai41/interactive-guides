@@ -41,14 +41,14 @@ main{padding:20px 0 55px}section{margin:30px 0 50px;scroll-margin-top:70px}h2{fo
 <div class="fields">
 <div class="field"><label for="product">商品</label><select id="product"><option>CIB</option><option>MFB</option><option>FMC</option></select></div>
 <div class="field"><label for="term">繳費年期</label><select id="term"></select></div>
-<div class="field"><label for="age">假設投保保險年齡</label><input type="number" id="age" min="18" max="55" step="1" value="40"></div>
+<div class="field"><label for="age">假設投保保險年齡</label><input type="number" id="age" min="18" max="55" step="1" value="25"></div>
 <div class="field"><label for="cover">保額（萬元）</label><input type="number" id="cover" min="50" max="500" step="1" value="100"></div>
 <div class="field"><label for="premium">公開標準年繳保費（元）</label><input id="premium" readonly><p class="small" id="rateSource"></p></div>
 <div class="field"><label for="type">事件</label><select id="type"><option value="mild">首次初期／輕度癌症</option><option value="severe">首次一般重度癌症</option><option value="special" selected>首次特定重度癌症</option><option value="waiting">投保第60日確診</option><option value="none">未理賠至滿期</option><option value="death">未理賠先身故</option><option value="surrender">年度末解約（未理賠）</option></select></div>
 <div class="field"><label for="year">事故保單年度：<output id="yearLabel"></output></label><input type="range" id="year" min="1" max="55" value="20"></div>
 <div class="field"><label for="inflation">年通膨率：<output id="infLabel"></output></label><input type="range" id="inflation" min="0" max="5" step=".5" value="2"></div>
 <button class="button" id="reset">重設公開範例</button>
-<p class="small">成人試算；假設標準體年繳、保額不變、無折扣及停效。第 n 年事件為年度末前一天，癌症已符合條款；等待期情境另設為第60日。</p>
+<p class="small">預設25歲為通用近似範例，並非個人投保資料；可自行修改年齡。假設標準體年繳、保額不變、無折扣及停效。第 n 年事件為年度末前一天，癌症已符合條款；等待期情境另設為第60日。</p>
 </div><div class="output">
 <p class="small" id="summary"></p><p id="error" class="error" role="alert"></p><div id="results" aria-live="polite">
 <div class="metrics" id="metrics"></div><div class="note" id="deduction"></div>
