@@ -46,6 +46,7 @@ jobs:
                   assert.equal(await page.locator('#conditions tbody td').nth(1).getAttribute('data-label'),'共同適用');
                 }
                 if(view==='money'){
+                  assert.equal(await page.locator('#calculatorTitle').innerText(),'保費、理賠與還本試算');
                   if(name!=='desktop'){
                     await page.locator('[data-scroll-to="resultPane"]').first().click();
                     assert.ok(await page.locator('#noClaimComparison').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
@@ -61,6 +62,7 @@ jobs:
                   await page.locator('#reset').click();
                 }
                 if(view==='time'){
+                  assert.equal(await page.locator('#calculatorTitle').innerText(),'不同確診時間，資金差多少？');
                   assert.ok(s.heading>=0,'calculator heading skipped');
                   if(name!=='desktop'){
                     assert.ok(s.chart<viewport.height && s.settings>s.chart,'mobile chart should precede settings');

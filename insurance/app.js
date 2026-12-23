@@ -113,6 +113,7 @@ const viewForHash={start:'start',policies:'claim',conditions:'claim',orientation
 function syncNavOffset(){document.documentElement.style.setProperty('--nav-offset',(document.querySelector('nav').offsetHeight+15)+'px');}
 function setView(view) {
   document.body.dataset.readerView=view;
+  $('calculatorTitle').textContent=view==='time'?'不同確診時間，資金差多少？':'保費、理賠與還本試算';
   syncNavOffset();
   document.querySelectorAll('main > section[data-views]').forEach(el=>{el.hidden=view!=='all'&&!el.dataset.views.split(' ').includes(view);});
   document.querySelectorAll('[data-calculator-views]').forEach(el=>{el.hidden=view!=='all'&&!el.dataset.calculatorViews.split(' ').includes(view);});
