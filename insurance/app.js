@@ -41,12 +41,14 @@ function args() {
   return {p,age,term,cover,premium,horizon,type,year,inflation};
 }
 function showInvestment(a) {
+  $('comparisonBasis').textContent=a?a.p.name+'｜'+a.age+'歲、'+a.term+'年繳、保額'+a.cover+'萬元｜年繳 '+fmt(a.premium)+'；比較至 '+a.p.endAge+'歲':'請先設定有效的商品參數。';
   if(!a||$('alternative').value===''){$('investmentResult').textContent='請輸入替代保費';$('investmentReal').textContent='';return;}
   const alt=$('alternative').valueAsNumber, r=$('investment').valueAsNumber/100;
   if(!Number.isFinite(alt)||alt<0||!Number.isFinite(r)||r<0||r>.1){$('investmentResult').textContent='請輸入有效數值';$('investmentReal').textContent='';return;}
   const value=M.investDifference(a.premium-alt,a.term,a.horizon,r);
   $('investmentResult').textContent=(value<0?'額外成本：':'差額累積：')+fmt(Math.abs(value));
-  $('investmentReal').textContent='按投保時購買力：'+fmt(Math.abs(M.real(value,a.horizon,a.inflation)));
+  const baseline=M.scenario(a.p,{...a,type:'none',year:a.horizon});
+  $('investmentReal').textContent='按投保時購買力：'+fmt(M.real(value,a.horizon,a.inflation))+'；無理賠滿期返還 '+fmt(baseline.returnAmount)+'；假設差額與返還之差 '+fmt(value-baseline.returnAmount)+'。';
 }
 function render(){
   try{
@@ -61,14 +63,15 @@ function render(){
     $('deduction').textContent= a.type==='death'?'此情境僅計身故返還 '+fmt(s.returnAmount)+'，不再計滿期金。':a.type==='surrender'?'此情境不計解約金及未到期保費退還。':'無理賠滿期的預估返還為 '+fmt(b.returnAmount)+'；本情境癌症一次金 '+fmt(s.claim)+'，扣抵後預估返還 '+fmt(s.returnAmount)+'。兩者不能重複相加為原本的完整返還。';
     table('resultTable',['指標','截至事故／滿期','整份契約'],[
       ['累計保費',fmt(s.first.premiums),fmt(s.full.premiums)],['累計給付',fmt(s.first.benefits),fmt(s.full.benefits)],
-      ['名目淨現金流',fmt(s.first.net),fmt(s.full.net)],['給付／保費',mul(s.first.multiple),mul(s.full.multiple)],
+      ['名目淨現金流',fmt(s.first.net),fmt(s.full.net)],['給付／保費',mul(s.first.multiple),mul(s.full.multiple)],['名目總報酬率',pct(s.first.multiple===null?null:s.first.multiple-1),pct(s.full.multiple===null?null:s.full.multiple-1)],
       ['名目 IRR',pct(s.first.irr),pct(s.full.irr)],['實質 IRR',pct(s.first.realIRR),pct(s.full.realIRR)],
-      ['實質給付',fmt(s.first.realBenefits),fmt(s.full.realBenefits)],['實質保費',fmt(s.first.realPremiums),fmt(s.full.realPremiums)]
+      ['實質給付',fmt(s.first.realBenefits),fmt(s.full.realBenefits)],['實質保費',fmt(s.first.realPremiums),fmt(s.full.realPremiums)],['實質淨額',fmt(s.first.realNet),fmt(s.full.realNet)],['實質給付／保費',mul(s.first.realMultiple),mul(s.full.realMultiple)]
     ]);
     $('waiverNote').textContent=(s.waived?'假設符合豁免，未來少繳 '+fmt(s.waivedPremium)+'。':'此情境未計保費豁免。')+(s.refundUncertain?' 豁免後若返還基礎改按實繳，返還參考值為 '+fmt(s.lowerRefund)+'；請以正式書面確認。':'')+(a.type==='waiting'?' 等待期內無癌症給付；其後假設無其他理賠並繼續繳至滿期。':'');
-    table('sensitivity',['年通膨率','癌症給付購買力','返還購買力','全期實質淨額','全期實質 IRR'],[0,1,2,3,4].map(n=>{const q=M.scenario(a.p,{...a,inflation:n/100});return [n+'%',fmt(q.realClaim),fmt(q.realRefund),fmt(q.full.realNet),pct(q.full.realIRR)];}));
+    $('noClaimComparison').textContent=['death','surrender'].includes(a.type)?'本情境提前終止，不與存活至滿期直接作收益差比較。':('無理賠至 '+a.p.endAge+' 歲：累計保費 '+fmt(b.full.premiums)+'；返還 '+fmt(b.returnAmount)+'（投保日購買力 '+fmt(b.realRefund)+'）；名目 IRR '+pct(b.full.irr)+'，實質 IRR '+pct(b.full.realIRR)+'；實質淨額 '+fmt(b.full.realNet)+'。');
+    table('sensitivity',['年通膨率','癌症給付購買力（減少比例）','返還購買力（減少比例）','全期實質淨額','全期實質倍數','全期實質 IRR'],[0,1,2,3,4].map(n=>{const q=M.scenario(a.p,{...a,inflation:n/100});return [n+'%',fmt(q.realClaim)+(q.claim?'（'+pct(1-q.realClaim/q.claim)+'）':''),fmt(q.realRefund)+(q.returnAmount?'（'+pct(1-q.realRefund/q.returnAmount)+'）':''),fmt(q.full.realNet),mul(q.full.realMultiple),pct(q.full.realIRR)];}));
     chartData={a,rows:Array.from({length:a.horizon},(_,i)=>types.map(type=>M.scenario(a.p,{...a,year:i+1,type})))};
-    table('curveTable',['年度／約齡','已繳保費',...names.map(x=>x+' 給付'),...names.map(x=>x+' IRR')],chartData.rows.map((row,i)=>[(i+1)+'／'+(a.age+i+1),fmt(row[0].first.premiums),...row.map(q=>fmt(q.claim)),...row.map(q=>pct(q.first.irr))]));
+    table('curveTable',['年度／約齡','已繳保費',...names.map(x=>x+' 給付'),...names.map(x=>x+' IRR'),...names.map(x=>x+' 給付實質購買力')],chartData.rows.map((row,i)=>[(i+1)+'／'+(a.age+i+1),fmt(row[0].first.premiums),...row.map(q=>fmt(q.claim)),...row.map(q=>pct(q.first.irr)),...row.map(q=>fmt(q.realClaim))]));
     draw();showInvestment(a);
   }catch(e){
     $('error').textContent=e.message;$('results').hidden=true;$('premium').value='';$('summary').textContent='';chartData=null;draw();$('curveTable').replaceChildren();showInvestment(null);
@@ -96,6 +99,17 @@ $('product').addEventListener('change',()=>{setup();render();});
 $('term').addEventListener('change',()=>{limits(true);render();});
 ['age','cover','type','year','inflation','alternative','investment'].forEach(id=>$(id).addEventListener('input',render));
 $('chartMode').addEventListener('change',draw);window.addEventListener('resize',draw);
-document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{$('product').value=b.dataset.product;setup();render();$('calculator').scrollIntoView();}));
+document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{$('product').value=b.dataset.product;setup();render();location.hash='calculator';setView('money');$('calculator').scrollIntoView();}));
 $('reset').addEventListener('click',()=>{$('product').value='CIB';$('term').value='20';$('age').value=25;$('cover').value=100;$('type').value='special';$('year').value=20;$('inflation').value=2;$('alternative').value='';$('investment').value=3;setup();render();});
 setup();render();
+const viewForHash={start:'start',policies:'claim',conditions:'claim',orientation:'money',calculator:'money',curves:'time',market:'market',sources:'evidence',all:'all'};
+function setView(view) {
+  document.querySelectorAll('main > section[data-views]').forEach(el=>{el.hidden=view!=='all'&&!el.dataset.views.split(' ').includes(view);});
+  document.querySelectorAll('[data-calculator-views]').forEach(el=>{el.hidden=view!=='all'&&!el.dataset.calculatorViews.split(' ').includes(view);});
+  document.querySelectorAll('nav [data-view]').forEach(el=>{if(el.dataset.view===view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
+  if(view==='time'||view==='all')draw();
+}
+function showHash(){setView(viewForHash[location.hash.slice(1)]||'start');}
+document.querySelectorAll('a[data-view]').forEach(el=>el.addEventListener('click',()=>setView(el.dataset.view)));
+window.addEventListener('hashchange',showHash);
+showHash();
