@@ -32,6 +32,7 @@ jobs:
                 const state=await page.evaluate(()=>({active:document.querySelector('nav [aria-current]')?.textContent,visible:[...document.querySelectorAll('main>section:not([hidden])')].map(x=>x.id),viewport:innerWidth,body:document.documentElement.scrollWidth,nav:document.querySelector('nav .wrap').scrollWidth,navWidth:document.querySelector('nav .wrap').clientWidth,heading:document.querySelector('#calculator h2').getBoundingClientRect().top,chart:document.querySelector('#chart').getBoundingClientRect().top,settings:document.querySelector('.fields').getBoundingClientRect().top,premium:document.querySelector('#premium').value}));
                 console.log(name,label,JSON.stringify(state));
                 assert.equal(state.body,state.viewport,'page overflow '+label);
+                assert.equal(state.nav,state.navWidth,'navigation is clipped '+label);
                 await page.screenshot({path:'screenshots/'+name+'-'+label+'.png'});
                 return state;
               };
@@ -40,7 +41,17 @@ jobs:
                 await page.locator('nav a[data-view="'+view+'"]').click();
                 const s=await inspect(view);
                 assert.deepEqual(s.visible,expected);
+                if(view==='claim' && name!=='desktop'){
+                  assert.equal(await page.locator('#conditions .tablewrap').evaluate(el=>el.scrollWidth===el.clientWidth),true);
+                  assert.equal(await page.locator('#conditions tbody td').nth(1).getAttribute('data-label'),'共同適用');
+                }
                 if(view==='money'){
+                  if(name!=='desktop'){
+                    await page.locator('[data-scroll-to="resultPane"]').first().click();
+                    assert.ok(await page.locator('#noClaimComparison').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+                    await page.screenshot({path:'screenshots/'+name+'-money-result.png'});
+                    await page.locator('#resultPane [data-scroll-to="settings"]').click();
+                  }
                   await page.locator('#product').selectOption('MFB');
                   await page.locator('#type').selectOption('waiting');
                   assert.match(await page.locator('#metrics').innerText(),/25,300/);
@@ -50,6 +61,15 @@ jobs:
                   await page.locator('#reset').click();
                 }
                 if(view==='time'){
+                  assert.ok(s.heading>=0,'calculator heading skipped');
+                  if(name!=='desktop'){
+                    assert.ok(s.chart<viewport.height && s.settings>s.chart,'mobile chart should precede settings');
+                    await page.locator('#curvePanel [data-scroll-to="settings"]').click();
+                    await page.screenshot({path:'screenshots/'+name+'-time-settings.png'});
+                    await page.locator('#product').selectOption('FMC');
+                    await page.locator('#settings [data-scroll-to="curvePanel"]').click();
+                    assert.ok(await page.locator('#chart').evaluate(el=>el.getBoundingClientRect().top<innerHeight));
+                  }
                   for(const mode of ['multiple','irr','real','amount']){
                     await page.locator('#chartMode').selectOption(mode);
                     assert.ok(await page.locator('#legend span').count()>=3);
@@ -59,6 +79,7 @@ jobs:
                   await page.locator('#curves summary, #curvePanel summary').click();
                 }
                 if(view==='market'){
+                  if(name!=='desktop')assert.equal(await page.locator('#market .tablewrap').first().evaluate(el=>el.scrollWidth===el.clientWidth),true);
                   await page.locator('#alternative').fill('15000');
                   assert.match(await page.locator('#investmentResult').innerText(),/差額累積/);
                 }
