@@ -1,0 +1,121 @@
+name: Insurance decision acceptance
+on:
+  push:
+    branches: ['insurance/decision-oriented-reading']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node --test insurance/calculator.test.js
+      - name: Test decision-reading flows
+        run: |
+          python3 -m http.server 8765 > /tmp/insurance-http.log 2>&1 &
+          mkdir -p screenshots
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const [name,viewport] of [['desktop',{width:1366,height:900}],['mobile',{width:390,height:844}],['small-mobile',{width:320,height:740}]]){
+              const page=await browser.newPage({viewport,isMobile:name!=='desktop',hasTouch:name!=='desktop'});
+              const errors=[],external=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              page.on('request',r=>{if(!r.url().startsWith('http://localhost:8765/'))external.push(r.url());});
+              await page.goto('http://localhost:8765/insurance/',{waitUntil:'load'});
+              const inspect=async(label)=>{
+                const state=await page.evaluate(()=>({active:document.querySelector('nav [aria-current]')?.textContent,visible:[...document.querySelectorAll('main>section:not([hidden])')].map(x=>x.id),viewport:innerWidth,body:document.documentElement.scrollWidth,nav:document.querySelector('nav .wrap').scrollWidth,navWidth:document.querySelector('nav .wrap').clientWidth,error:document.querySelector('#error').textContent}));
+                console.log(name,label,JSON.stringify(state));
+                assert.equal(state.body,state.viewport,'document overflow '+label);
+                assert.equal(state.nav,state.navWidth,'navigation is clipped '+label);
+                assert.equal(state.error,'','calculator error '+label);
+                await page.screenshot({path:'screenshots/'+name+'-'+label+'.png'});
+                return state;
+              };
+              await inspect('start');
+              assert.match(await page.locator('h1').innerText(),/值得買嗎/);
+              assert.match(await page.locator('#decisionExample').innerText(),/26,800 元.*536,000 元.*1,000,000 元.*568,160 元.*142,056 元/);
+              await page.locator('#start .decision-summary').screenshot({path:'screenshots/'+name+'-decision-summary.png'});
+              await page.locator('#start .entry[href="#conditions"]').click();
+              const claim=await inspect('claim');assert.deepEqual(claim.visible,['policies','conditions']);
+              assert.deepEqual(await page.locator('#claimExamples strong').allTextContents(),['0 元','28,408 元','100,000 元','1,000,000 元']);
+              if(name!=='desktop')assert.equal(await page.locator('#conditions .tablewrap').evaluate(el=>el.scrollWidth===el.clientWidth),true);
+              await page.locator('#conditions a[href="#calculator"]').last().click();
+              const money=await inspect('money');assert.deepEqual(money.visible,['orientation','calculator']);
+              assert.equal(await page.locator('#type').inputValue(),'severe');
+              if(name!=='desktop'){await page.locator('[data-scroll-to="resultPane"]').first().click();await page.screenshot({path:'screenshots/'+name+'-money-result.png'});}
+              assert.match(await page.locator('#noClaimComparison').innerText(),/568,160 元.*142,056 元.*446,983 元/);
+              assert.match(await page.locator('#eventSummary').innerText(),/首次一般重度/);
+              await page.getByText('用自己的預算與保障缺口檢查（選填）',{exact:true}).click();
+              await page.locator('#decisionBudget').fill('20000');
+              await page.locator('#decisionNeed').fill('100');
+              assert.match(await page.locator('#budgetCheck').innerText(),/6,800 元/);
+              assert.match(await page.locator('#needCheck').innerText(),/326,992 元/);
+              await page.locator('#decisionBudget').fill('30000');
+              await page.locator('#decisionNeed').fill('60');
+              assert.match(await page.locator('#budgetCheck').innerText(),/未超過/);
+              assert.match(await page.locator('#needCheck').innerText(),/達到所填缺口/);
+              await page.locator('#budgetCheck').locator('..').screenshot({path:'screenshots/'+name+'-budget-check.png'});
+              if(name!=='desktop')await page.locator('#resultPane [data-scroll-to="settings"]').click();
+              await page.locator('#year').press('Home');
+              assert.match(await page.locator('#waiverNote').innerText(),/返還參考值為 0 元/);
+              assert.equal(await page.locator('#waiverNote').evaluate(el=>el.classList.contains('warn')),true);
+              await page.locator('#type').selectOption('none');
+              assert.match(await page.locator('#needCheck').innerText(),/不是癌症理賠情境/);
+              await page.locator('#product').selectOption('MFB');
+              await page.locator('#type').selectOption('waiting');
+              assert.match(await page.locator('#eventSummary').innerText(),/第60日/);
+              assert.match(await page.locator('#metrics').innerText(),/0 元/);
+              await page.locator('#reset').click();
+              assert.equal(await page.locator('#decisionBudget').inputValue(),'');
+              assert.equal(await page.locator('#decisionNeed').inputValue(),'');
+              await page.locator('nav a[data-view="time"]').click();
+              const time=await inspect('time');assert.deepEqual(time.visible,['calculator']);
+              assert.equal(await page.locator('#chartMode').inputValue(),'real');
+              assert.match(await page.locator('#curveDecision').innerText(),/一般重度.*67.*投保時|一般重度.*投保時/);
+              await page.locator('#chartMode').selectOption('irr');
+              assert.match(await page.locator('#chartNote').innerText(),/不是投資收益/);
+              for(const mode of ['multiple','amount','real'])await page.locator('#chartMode').selectOption(mode);
+              await page.locator('#curvePanel summary').click();
+              assert.ok(await page.locator('#curveTable tbody tr').count()>20);
+              await page.locator('#curvePanel summary').click();
+              await page.locator('nav a[data-view="market"]').click();
+              const market=await inspect('market');assert.deepEqual(market.visible,['market']);
+              assert.match(await page.locator('#comparisonGuard').innerText(),/請勿直接代入/);
+              await page.locator('#alternative').fill('15000');
+              assert.match(await page.locator('#investmentResult').innerText(),/差額累積/);
+              await page.locator('nav a[data-view="money"]').click();
+              await page.locator('#age').fill('40');
+              await page.locator('nav a[data-view="market"]').click();
+              assert.equal(await page.locator('#alternative').inputValue(),'');
+              assert.match(await page.locator('#comparisonGuard').innerText(),/歷史附約費率不是含主約的正式報價/);
+              await page.locator('nav a[data-view="evidence"]').click();
+              const evidence=await inspect('evidence');assert.deepEqual(evidence.visible,['sources']);
+              assert.match(await page.locator('#sources').innerText(),/向業務索取書面答案/);
+              await page.locator('nav a[data-view="all"]').click();
+              const all=await inspect('all');assert.deepEqual(all.visible,['start','policies','conditions','orientation','calculator','market','sources']);
+              await page.locator('nav a[data-view="start"]').click();
+              await page.locator('button[data-product="FMC"]').click();
+              assert.equal(await page.locator('#product').inputValue(),'FMC');
+              assert.match(await page.locator('#decisionBasis').textContent(),/FMC|好康愛/);
+              await page.locator('#age').fill('999');
+              assert.ok(await page.locator('#error').innerText());assert.equal(await page.locator('#decisionExample').textContent(),'');
+              await page.locator('#reset').click();
+              assert.equal(await page.locator('#error').innerText(),'');
+              assert.deepEqual(errors,[]);
+              assert.deepEqual(external,[]);
+              await page.close();console.log(name,'PASS decision scenarios, budget/need, quote guard, navigation, no external requests');
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decision-preview-screenshots
+          path: screenshots/
